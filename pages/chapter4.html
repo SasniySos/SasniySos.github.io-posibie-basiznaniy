@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Глава 4: Принятие решений | Базы знаний</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1>Глава 4</h1>
+            <p class="subtitle">Принятие решений в системах, основанных на правилах</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="chapter1.html">Введение в ЭС</a></li>
+                <li><a href="chapter2.html">Представление знаний</a></li>
+                <li><a href="chapter3.html">Нечёткие множества</a></li>
+                <li><a href="chapter4.html" class="active">Принятие решений</a></li>
+                <li><a href="chapter5.html">Нейронные сети</a></li>
+                <li><a href="glossary.html">Глоссарий</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Введение -->
+            <section class="animate-fade-in-up">
+                <h2>Механизмы принятия решений</h2>
+
+                <p>Принятие решений в экспертных системах основано на применении правил к имеющимся фактам.
+                Существует два основных подхода:</p>
+
+                <div class="comparison-grid">
+                    <div class="comparison-item">
+                        <h4>🔄 Прямая цепочка</h4>
+                        <p>От фактов к выводам</p>
+                        <div class="diagram" style="padding: 1rem;">
+                            <span style="background: #27ae60; color: white; padding: 0.5rem; border-radius: 4px;">Факты</span>
+                            <span style="margin: 0 0.5rem;">→</span>
+                            <span style="background: #3498db; color: white; padding: 0.5rem; border-radius: 4px;">Правила</span>
+                            <span style="margin: 0 0.5rem;">→</span>
+                            <span style="background: #e74c3c; color: white; padding: 0.5rem; border-radius: 4px;">Выводы</span>
+                        </div>
+                    </div>
+                    <div class="comparison-item highlight">
+                        <h4>🔃 Обратная цепочка</h4>
+                        <p>От гипотезы к фактам</p>
+                        <div class="diagram" style="padding: 1rem;">
+                            <span style="background: #9b59b6; color: white; padding: 0.5rem; border-radius: 4px;">Гипотеза</span>
+                            <span style="margin: 0 0.5rem;">→</span>
+                            <span style="background: #3498db; color: white; padding: 0.5rem; border-radius: 4px;">Проверка</span>
+                            <span style="margin: 0 0.5rem;">→</span>
+                            <span style="background: #27ae60; color: white; padding: 0.5rem; border-radius: 4px;">Факты</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Прямая цепочка -->
+            <section class="animate-fade-in-up">
+                <h2>4.1 Алгоритм прямой цепочки рассуждений</h2>
+
+                <div class="info-panel">
+                    <h4><span class="icon">💡</span> Принцип работы</h4>
+                    <p>Система последовательно просматривает все правила, сравнивая их условия с известными фактами.
+                    Если условие выполняется — правило срабатывает и добавляет новый факт.</p>
+                </div>
+
+                <h3>Пример базы знаний</h3>
+                <div class="code-block">
+<span class="keyword">Факты:</span>
+1. Кислота = агрессивная жидкость
+2. Азотная кислота = кислота
+3. Сернистая кислота = кислота
+
+<span class="keyword">Правила:</span>
+1. <span class="keyword">ЕСЛИ</span> среда = кислота <span class="keyword">И</span> концентрация > 70%
+   <span class="keyword">ТО</span> среда = концентрированная кислота
+
+2. <span class="keyword">ЕСЛИ</span> среда = кислота <span class="keyword">И</span> концентрация < 70%
+   <span class="keyword">ТО</span> среда = разбавленная кислота
+
+3. <span class="keyword">ЕСЛИ</span> среда = концентрированная кислота
+   <span class="keyword">ТО</span> материал ванны = хромоникелевая сталь
+
+4. <span class="keyword">ЕСЛИ</span> среда = разбавленная кислота
+   <span class="keyword">ТО</span> материал ванны = углеродистая сталь
+
+5. <span class="keyword">ЕСЛИ</span> среда = агрессивная жидкость
+   <span class="keyword">ТО</span> футеровка = есть
+                </div>
+
+                <!-- Интерактивная демонстрация -->
+                <h3>Интерактивная демонстрация</h3>
+                <div class="canvas-container">
+                    <canvas id="forwardChainCanvas" width="750" height="400"></canvas>
+                    <div class="canvas-controls">
+                        <button class="btn-start" onclick="runForwardChain()">▶️ Запустить</button>
+                        <button class="btn-step" onclick="stepForwardChain()">⏭️ Шаг</button>
+                        <button class="btn-reset" onclick="resetForwardChain()">🔄 Сброс</button>
+                    </div>
+                </div>
+
+                <div id="forwardChainLog" class="result-panel" style="margin-top: 1rem; min-height: 100px;">
+                    <h4>Журнал вывода:</h4>
+                    <div id="chainLogContent"></div>
+                </div>
+            </section>
+
+            <!-- Обратная цепочка -->
+            <section class="animate-fade-in-up">
+                <h2>4.2 Алгоритм обратной цепочки рассуждений</h2>
+
+                <div class="info-panel">
+                    <h4><span class="icon">🎯</span> Принцип работы</h4>
+                    <p>Система начинает с гипотезы (цели) и ищет правила, которые могут её подтвердить.
+                    Для каждого условия правила система рекурсивно ищет подтверждение.</p>
+                </div>
+
+                <h3>Структуры данных</h3>
+                <div class="comparison-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="comparison-item">
+                        <h4>📋 Список переменных условия</h4>
+                        <table class="styled-table" style="font-size: 0.9rem;">
+                            <tr><th>Правило</th><th>Переменные</th></tr>
+                            <tr><td>1</td><td>среда, концентрация</td></tr>
+                            <tr><td>2</td><td>среда, концентрация</td></tr>
+                            <tr><td>3</td><td>среда</td></tr>
+                        </table>
+                    </div>
+                    <div class="comparison-item">
+                        <h4>📚 Стек логических выводов</h4>
+                        <table class="styled-table" style="font-size: 0.9rem;">
+                            <tr><th>№ правила</th><th>№ условия</th></tr>
+                            <tr><td>6</td><td>1</td></tr>
+                            <tr><td>5</td><td>1</td></tr>
+                            <tr><td>1</td><td>1</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <h3>Визуализация обратного вывода</h3>
+                <div class="canvas-container">
+                    <canvas id="backwardChainCanvas" width="750" height="350"></canvas>
+                    <div class="canvas-controls">
+                        <div style="flex: 1;">
+                            <label>Цель: </label>
+                            <select id="goalSelect" style="padding: 0.5rem; border-radius: 4px;">
+                                <option value="material">Материал ванны</option>
+                                <option value="lining">Материал футеровки</option>
+                                <option value="heating">Тип обогрева</option>
+                            </select>
+                        </div>
+                        <button class="btn-start" onclick="runBackwardChain()">▶️ Найти</button>
+                        <button class="btn-reset" onclick="resetBackwardChain()">🔄 Сброс</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Modus Ponens -->
+            <section class="animate-fade-in-up">
+                <h2>4.3 Правило Modus Ponens</h2>
+
+                <div class="important">
+                    <p><strong>Modus Ponens</strong> — базовое правило логического вывода:</p>
+                    <div class="formula" style="font-size: 1.3rem;">
+                        Если A → B и A истинно, то B истинно
+                    </div>
+                </div>
+
+                <h3>Применение в чётких системах</h3>
+                <div class="code-block">
+<span class="keyword">Правило:</span> ЕСЛИ среда = кислота ТО футеровка = есть
+<span class="keyword">Факт:</span>   среда = кислота (ИСТИНА)
+<span class="comment">─────────────────────────────────────────────</span>
+<span class="keyword">Вывод:</span>  футеровка = есть (ИСТИНА)
+                </div>
+
+                <h3>Нечёткий Modus Ponens</h3>
+                <p>В нечёткой логике степень истинности вывода зависит от степени соответствия условия:</p>
+
+                <div class="formula">
+                    τ(B') = max[min(μ_A(x), μ_{A→B}(x,y))]
+                </div>
+
+                <div class="canvas-container">
+                    <canvas id="modusPonensCanvas" width="600" height="250"></canvas>
+                    <div class="value-slider-container">
+                        <label>Степень принадлежности условия A:
+                            <span id="mpValue" class="slider-value">0.7</span>
+                        </label>
+                        <input type="range" id="mpSlider" class="value-slider"
+                               min="0" max="100" value="70" oninput="updateModusPonens(this.value)">
+                    </div>
+                    <p id="mpResult" style="text-align: center; font-weight: bold; margin-top: 1rem;">
+                        Степень истинности вывода B: 0.70
+                    </p>
+                </div>
+            </section>
+
+            <!-- Сравнение -->
+            <section class="animate-fade-in-up">
+                <h2>4.4 Сравнение подходов</h2>
+
+                <table class="styled-table">
+                    <tr>
+                        <th>Критерий</th>
+                        <th>Прямая цепочка</th>
+                        <th>Обратная цепочка</th>
+                    </tr>
+                    <tr>
+                        <td>Направление</td>
+                        <td>От данных к цели</td>
+                        <td>От цели к данным</td>
+                    </tr>
+                    <tr>
+                        <td>Применение</td>
+                        <td>Мониторинг, диагностика</td>
+                        <td>Консультации, доказательства</td>
+                    </tr>
+                    <tr>
+                        <td>Эффективность</td>
+                        <td>При малом числе целей</td>
+                        <td>При большой базе знаний</td>
+                    </tr>
+                    <tr>
+                        <td>Полнота</td>
+                        <td>Находит все выводы</td>
+                        <td>Находит только запрошенное</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Навигация -->
+            <section class="chapter-navigation">
+                <a href="chapter3.html" class="btn-primary" style="background: var(--text-light);">← Глава 3</a>
+                <a href="interactive.html" class="btn-primary" style="background: var(--success-color);">🎮 Практика</a>
+                <a href="chapter5.html" class="btn-primary">Глава 5 →</a>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>© 2024 ТГТУ. Учебное пособие по дисциплине "Базы знаний"</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/animations.js"></script>
+    <script>
+        // ========== Прямая цепочка ==========
+        let forwardChain = {
+            facts: new Set(['среда=сернистая_кислота', 'концентрация>70%', 'температура<100']),
+            rules: [
+                { id: 1, if: ['среда=кислота', 'концентрация>70%'], then: 'среда=концентрированная_кислота' },
+                { id: 2, if: ['среда=кислота', 'концентрация<70%'], then: 'среда=разбавленная_кислота' },
+                { id: 3, if: ['среда=концентрированная_кислота'], then: 'материал=хромоникелевая_сталь' },
+                { id: 4, if: ['среда=разбавленная_кислота'], then: 'материал=углеродистая_сталь' },
+                { id: 5, if: ['среда=агрессивная_жидкость'], then: 'футеровка=есть' }
+            ],
+            inheritance: {
+                'сернистая_кислота': 'кислота',
+                'кислота': 'агрессивная_жидкость'
+            },
+            step: 0,
+            log: []
+        };
+
+        function drawForwardChain() {
+            const canvas = document.getElementById('forwardChainCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Заголовки колонок
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 14px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText('ФАКТЫ', 120, 25);
+            ctx.fillText('ПРАВИЛА', 400, 25);
+            ctx.fillText('ВЫВОДЫ', 650, 25);
+
+            // Факты
+            let y = 50;
+            forwardChain.facts.forEach(fact => {
+                ctx.fillStyle = '#27ae60';
+                ctx.fillRect(20, y, 200, 30);
+                ctx.fillStyle = 'white';
+                ctx.font = '12px Segoe UI';
+                ctx.fillText(fact.replace('=', ' = '), 120, y + 20);
+                y += 40;
+            });
+
+            // Правила
+            y = 50;
+            forwardChain.rules.forEach((rule, i) => {
+                const fired = forwardChain.log.some(l => l.includes(`Правило ${rule.id}`));
+                ctx.fillStyle = fired ? '#e74c3c' : '#3498db';
+                ctx.fillRect(280, y, 240, 50);
+                ctx.fillStyle = 'white';
+                ctx.font = '11px Segoe UI';
+                ctx.fillText(`Правило ${rule.id}`, 400, y + 20);
+                ctx.fillText(`→ ${rule.then}`, 400, y + 38);
+                y += 60;
+            });
+        }
+
+        function runForwardChain() {
+            forwardChain.log = [];
+            forwardChain.step = 0;
+
+            const interval = setInterval(() => {
+                if (!stepForwardChainInternal()) {
+                    clearInterval(interval);
+                }
+            }, 1000);
+        }
+
+        function stepForwardChain() {
+            stepForwardChainInternal();
+        }
+
+        function stepForwardChainInternal() {
+            // Упрощённая логика
+            const messages = [
+                'Проверка: среда = сернистая_кислота → кислота (наследование)',
+                'Правило 1: условие выполнено → среда = концентрированная_кислота',
+                'Правило 3: условие выполнено → материал = хромоникелевая_сталь',
+                'Правило 5: условие выполнено → футеровка = есть',
+                'Вывод завершён!'
+            ];
+
+            if (forwardChain.step < messages.length) {
+                forwardChain.log.push(messages[forwardChain.step]);
+                updateChainLog();
+                forwardChain.step++;
+                drawForwardChain();
+                return true;
+            }
+            return false;
+        }
+
+        function updateChainLog() {
+            const content = document.getElementById('chainLogContent');
+            content.innerHTML = forwardChain.log.map((msg, i) =>
+                `<div class="log-entry animate-fade-in-up" style="animation-delay: ${i * 0.1}s;
+                    padding: 0.5rem; margin: 0.25rem 0; background: ${i === forwardChain.log.length - 1 ? '#d4edda' : '#f8f9fa'};
+                    border-radius: 4px;">${i + 1}. ${msg}</div>`
+            ).join('');
+        }
+
+        function resetForwardChain() {
+            forwardChain.log = [];
+            forwardChain.step = 0;
+            document.getElementById('chainLogContent').innerHTML = '';
+            drawForwardChain();
+        }
+
+        // ========== Обратная цепочка ==========
+        function runBackwardChain() {
+            const goal = document.getElementById('goalSelect').value;
+            const canvas = document.getElementById('backwardChainCanvas');
+            const ctx = canvas.getContext('2d');
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Визуализация дерева поиска
+            const tree = {
+                'material': {
+                    label: 'Материал ванны?',
+                    children: [
+                        { label: 'Правило 3', children: [
+                            { label: 'Концентр. кислота?', children: [
+                                { label: 'Правило 1', result: true }
+                            ]}
+                        ]},
+                        { label: 'Правило 4', children: [
+                            { label: 'Разбавл. кислота?', result: false }
+                        ]}
+                    ],
+                    result: 'хромоникелевая сталь'
+                },
+                'lining': {
+                    label: 'Материал футеровки?',
+                    children: [
+                        { label: 'Правило 6', children: [
+                            { label: 'Футеровка есть?', children: [
+                                { label: 'Правило 5', result: true }
+                            ]}
+                        ]}
+                    ],
+                    result: 'свинец'
+                },
+                'heating': {
+                    label: 'Тип обогрева?',
+                    children: [
+                        { label: 'Правило 8', children: [
+                            { label: 't < 100°C?', result: true }
+                        ]}
+                    ],
+                    result: 'пароводяная рубашка'
+                }
+            };
+
+            drawTree(ctx, tree[goal], 375, 40, 0);
+
+            // Результат
+            ctx.fillStyle = '#27ae60';
+            ctx.font = 'bold 16px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText(`Результат: ${tree[goal].result}`, 375, 330);
+        }
+
+        function drawTree(ctx, node, x, y, level) {
+            if (!node) return;
+
+            // Узел
+            ctx.fillStyle = node.result === true ? '#27ae60' : node.result === false ? '#e74c3c' : '#3498db';
+            ctx.beginPath();
+            ctx.roundRect(x - 70, y, 140, 35, 5);
+            ctx.fill();
+
+            ctx.fillStyle = 'white';
+            ctx.font = '12px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText(node.label, x, y + 22);
+
+            // Дети
+            if (node.children) {
+                const childY = y + 70;
+                const spread = 150 / (level + 1);
+
+                node.children.forEach((child, i) => {
+                    const childX = x + (i - (node.children.length - 1) / 2) * spread;
+
+                    // Линия
+                    ctx.strokeStyle = '#bdc3c7';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(x, y + 35);
+                    ctx.lineTo(childX, childY);
+                    ctx.stroke();
+
+                    drawTree(ctx, child, childX, childY, level + 1);
+                });
+            }
+        }
+
+        function resetBackwardChain() {
+            const canvas = document.getElementById('backwardChainCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#7f8c8d';
+            ctx.font = '14px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText('Выберите цель и нажмите "Найти"', 375, 175);
+        }
+
+        // ========== Modus Ponens ==========
+        function updateModusPonens(value) {
+            const v = value / 100;
+            document.getElementById('mpValue').textContent = v.toFixed(2);
+            document.getElementById('mpResult').textContent = `Степень истинности вывода B: ${v.toFixed(2)}`;
+
+            drawModusPonens(v);
+        }
+
+        function drawModusPonens(value) {
+            const canvas = document.getElementById('modusPonensCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // A
+            ctx.fillStyle = `rgba(52, 152, 219, ${0.3 + value * 0.7})`;
+            ctx.beginPath();
+            ctx.arc(150, 125, 60, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#2980b9';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 24px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText('A', 150, 135);
+            ctx.font = '14px Segoe UI';
+            ctx.fillText(`μ = ${value.toFixed(2)}`, 150, 160);
+
+            // Стрелка
+            ctx.fillStyle = '#7f8c8d';
+            ctx.font = '30px Segoe UI';
+            ctx.fillText('→', 300, 135);
+
+            // B
+            ctx.fillStyle = `rgba(39, 174, 96, ${0.3 + value * 0.7})`;
+            ctx.beginPath();
+            ctx.arc(450, 125, 60, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#1e8449';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 24px Segoe UI';
+            ctx.fillText('B', 450, 135);
+            ctx.font = '14px Segoe UI';
+            ctx.fillText(`μ = ${value.toFixed(2)}`, 450, 160);
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            drawForwardChain();
+            resetBackwardChain();
+            drawModusPonens(0.7);
+        });
+    </script>
+</body>
+</html>

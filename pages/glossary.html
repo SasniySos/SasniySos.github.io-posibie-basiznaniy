@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Глоссарий | Базы знаний</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .glossary-search {
+            margin-bottom: 2rem;
+        }
+        .glossary-search input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+        }
+        .glossary-list {
+            display: grid;
+            gap: 1rem;
+        }
+        .glossary-item {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--secondary-color);
+        }
+        .glossary-item h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+        .glossary-item.hidden {
+            display: none;
+        }
+        .letter-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .letter-nav a {
+            padding: 0.5rem 1rem;
+            background: var(--light-bg);
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: bold;
+        }
+        .letter-nav a:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1>Глоссарий</h1>
+            <p class="subtitle">Основные термины и определения</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="chapter1.html">Введение в ЭС</a></li>
+                <li><a href="chapter2.html">Представление знаний</a></li>
+                <li><a href="chapter3.html">Нечёткие множества</a></li>
+                <li><a href="chapter4.html">Принятие решений</a></li>
+                <li><a href="chapter5.html">Нейронные сети</a></li>
+                <li><a href="glossary.html" class="active">Глоссарий</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <section>
+                <div class="glossary-search">
+                    <input type="text" id="searchGlossary" placeholder="Поиск термина...">
+                </div>
+
+                <div class="letter-nav">
+                    <a href="#А">А</a>
+                    <a href="#Б">Б</a>
+                    <a href="#В">В</a>
+                    <a href="#Д">Д</a>
+                    <a href="#И">И</a>
+                    <a href="#Л">Л</a>
+                    <a href="#М">М</a>
+                    <a href="#Н">Н</a>
+                    <a href="#П">П</a>
+                    <a href="#С">С</a>
+                    <a href="#Ф">Ф</a>
+                    <a href="#Э">Э</a>
+                </div>
+
+                <div class="glossary-list">
+                    <h2 id="А">А</h2>
+
+                    <div class="glossary-item">
+                        <h3>Аксон</h3>
+                        <p>Отросток нейрона, служащий для передачи нервных импульсов к другим нейронам
+                        или эффекторным органам.</p>
+                    </div>
+
+                    <h2 id="Б">Б</h2>
+
+                    <div class="glossary-item">
+                        <h3>База знаний (БЗ)</h3>
+                        <p>Важнейшая составляющая экспертной системы, содержащая факты и правила,
+                        по которым в зависимости от входной информации принимается то или иное решение.
+                        В отличие от базы данных, активно пытается пополнить недостающую информацию.</p>
+                    </div>
+
+                    <h2 id="В">В</h2>
+
+                    <div class="glossary-item">
+                        <h3>Вывод логический</h3>
+                        <p>Процесс получения новых фактов на основе имеющихся знаний и правил.
+                        Различают прямую и обратную цепочки рассуждений.</p>
+                    </div>
+
+                    <h2 id="Д">Д</h2>
+
+                    <div class="glossary-item">
+                        <h3>Дендриты</h3>
+                        <p>Отростки нейрона, которые связывают его с другими нейронами через
+                        синаптические связи. Служат входами нейрона.</p>
+                    </div>
+
+                    <h2 id="И">И</h2>
+
+                    <div class="glossary-item">
+                        <h3>Искусственный интеллект (ИИ)</h3>
+                        <p>Программная система, имитирующая на компьютере мышление человека
+                        при решении определённых задач.</p>
+                    </div>
+
+                    <h2 id="Л">Л</h2>
+
+                    <div class="glossary-item">
+                        <h3>Лингвистическая переменная</h3>
+                        <p>Переменная, значениями которой являются слова или предложения естественного
+                        языка. Определяется пятёркой: ⟨β, T, X, G, M⟩.</p>
+                    </div>
+
+                    <h2 id="М">М</h2>
+
+                    <div class="glossary-item">
+                        <h3>Механизм логического вывода</h3>
+                        <p>Компонент ЭС, выполняющий функции дополнения и изменения БЗ на основе
+                        её анализа, а также управления порядком обработки правил.</p>
+                    </div>
+
+                    <div class="glossary-item">
+                        <h3>Modus ponens</h3>
+                        <p>Правило логического вывода: если известно, что A истинно и "если A, то B",
+                        то B также истинно. Основа дедуктивного вывода в ЭС.</p>
+                    </div>
+
+                    <h2 id="Н">Н</h2>
+
+                    <div class="glossary-item">
+                        <h3>Нейронная сеть</h3>
+                        <p>Математическая модель, воспроизводящая отдельные возможности человеческого
+                        мозга. Характеризуется свойствами обучения, обобщения и абстрагирования.</p>
+                    </div>
+
+                    <div class="glossary-item">
+                        <h3>Нечёткое множество</h3>
+                        <p>Множество с функцией принадлежности, которая принимает значения в интервале [0,1],
+                        а не только 0 или 1. Позволяет моделировать неопределённость.</p>
+                    </div>
+
+                    <h2 id="П">П</h2>
+
+                    <div class="glossary-item">
+                        <h3>Правило (продукция)</h3>
+                        <p>Конструкция вида "ЕСЛИ условие ТО действие", используемая для представления
+                        знаний в экспертных системах.</p>
+                    </div>
+
+                    <div class="glossary-item">
+                        <h3>Прямая цепочка рассуждений</h3>
+                        <p>Стратегия вывода, при которой система движется от известных фактов
+                        к выводам через применение правил.</p>
+                    </div>
+
+                    <h2 id="С">С</h2>
+
+                    <div class="glossary-item">
+                        <h3>Семантическая сеть</h3>
+                        <p>Метод представления знаний в виде графа, где узлы соответствуют объектам,
+                        а дуги — отношениям между ними.</p>
+                    </div>
+
+                    <div class="glossary-item">
+                        <h3>Слот</h3>
+                        <p>Характеристика во фрейме, которая может содержать значение, процедуру
+                        или ссылку на другой фрейм.</p>
+                    </div>
+
+                    <div class="glossary-item">
+                        <h3>Синапс</h3>
+                        <p>Специальный контакт между нейронами, через который осуществляется
+                        передача сигналов.</p>
+                    </div>
+
+                    <h2 id="Ф">Ф</h2>
+
+                    <div class="glossary-item">
+                        <h3>Фрейм</h3>
+                        <p>Структура для описания стереотипной ситуации, состоящая из слотов
+                        (характеристик) и их заполнителей (значений).</p>
+                    </div>
+
+                    <div class="glossary-item">
+                        <h3>Функция принадлежности</h3>
+                        <p>Функция μ_A(x), определяющая степень принадлежности элемента x
+                        к нечёткому множеству A. Принимает значения от 0 до 1.</p>
+                    </div>
+
+                    <div class="glossary-item">
+                        <h3>Функция активации</h3>
+                        <p>Функция в нейронной сети, определяющая выходной сигнал нейрона
+                        на основе взвешенной суммы входов. Например, сигмоида или ReLU.</p>
+                    </div>
+
+                    <h2 id="Э">Э</h2>
+
+                    <div class="glossary-item">
+                        <h3>Экспертная система (ЭС)</h3>
+                        <p>Система искусственного интеллекта, созданная для решения задач
+                        в конкретной предметной области на основе знаний экспертов.</p>
+                    </div>
+
+                    <div class="glossary-item">
+                        <h3>Эвристика</h3>
+                        <p>Правило или стратегия, основанная на опыте, которая даёт в большинстве
+                        случаев приемлемое (но не обязательно оптимальное) решение.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>© 2024 ТГТУ. Учебное пособие по дисциплине "Базы знаний"</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('searchGlossary').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const items = document.querySelectorAll('.glossary-item');
+
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

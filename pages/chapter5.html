@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Глава 5: Нейронные сети | Базы знаний</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1>Глава 5</h1>
+            <p class="subtitle">Принятие решений в нейросетевых системах</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="chapter1.html">Введение в ЭС</a></li>
+                <li><a href="chapter2.html">Представление знаний</a></li>
+                <li><a href="chapter3.html">Нечёткие множества</a></li>
+                <li><a href="chapter4.html">Принятие решений</a></li>
+                <li><a href="chapter5.html" class="active">Нейронные сети</a></li>
+                <li><a href="glossary.html">Глоссарий</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Введение -->
+            <section class="animate-fade-in-up">
+                <h2>Введение в нейронные сети</h2>
+
+                <p>Нейронные сети — это математические модели, воспроизводящие отдельные возможности
+                человеческого мозга. Они способны:</p>
+
+                <div class="chapters-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="chapter-card effect-card" style="cursor: default;">
+                        <div class="chapter-number" style="background: #27ae60;">📚</div>
+                        <h3>Обучаться</h3>
+                        <p>Изменять поведение на основе опыта</p>
+                    </div>
+                    <div class="chapter-card effect-card" style="cursor: default;">
+                        <div class="chapter-number" style="background: #3498db;">🔄</div>
+                        <h3>Обобщать</h3>
+                        <p>Реагировать на похожие входные данные</p>
+                    </div>
+                    <div class="chapter-card effect-card" style="cursor: default;">
+                        <div class="chapter-number" style="background: #9b59b6;">🎯</div>
+                        <h3>Абстрагировать</h3>
+                        <p>Выявлять закономерности</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Биологический нейрон -->
+            <section class="animate-fade-in-up">
+                <h2>5.1 Биологический нейрон</h2>
+
+                <div class="canvas-container">
+                    <canvas id="bioNeuronCanvas" width="700" height="300"></canvas>
+                </div>
+
+                <div class="comparison-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="comparison-item">
+                        <h4>🌿 Дендриты</h4>
+                        <p>Входы нейрона. Принимают сигналы от других нейронов через синапсы.</p>
+                    </div>
+                    <div class="comparison-item highlight">
+                        <h4>⚡ Тело клетки</h4>
+                        <p>Ядро нейрона. Суммирует входные сигналы и формирует выходной.</p>
+                    </div>
+                    <div class="comparison-item">
+                        <h4>📡 Аксон</h4>
+                        <p>Выход нейрона. Передаёт сигнал другим нейронам.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Искусственный нейрон -->
+            <section class="animate-fade-in-up">
+                <h2>5.2 Искусственный нейрон</h2>
+
+                <div class="info-panel">
+                    <h4><span class="icon">🔢</span> Математическая модель</h4>
+                    <div class="formula">
+                        y = f(Σ w<sub>i</sub>x<sub>i</sub> + θ)
+                    </div>
+                    <p>где x<sub>i</sub> — входы, w<sub>i</sub> — веса, θ — порог, f — функция активации</p>
+                </div>
+
+                <div class="canvas-container">
+                    <canvas id="artificialNeuronCanvas" width="700" height="350"></canvas>
+                    <div class="canvas-controls">
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; flex: 1;">
+                            <div>
+                                <label>x₁: <span id="x1val">0.5</span></label>
+                                <input type="range" id="x1" min="0" max="100" value="50" class="value-slider"
+                                       oninput="updateNeuron()">
+                            </div>
+                            <div>
+                                <label>x₂: <span id="x2val">0.3</span></label>
+                                <input type="range" id="x2" min="0" max="100" value="30" class="value-slider"
+                                       oninput="updateNeuron()">
+                            </div>
+                            <div>
+                                <label>x₃: <span id="x3val">0.8</span></label>
+                                <input type="range" id="x3" min="0" max="100" value="80" class="value-slider"
+                                       oninput="updateNeuron()">
+                            </div>
+                        </div>
+                    </div>
+                    <p id="neuronOutput" style="text-align: center; font-weight: bold; font-size: 1.2rem; margin-top: 1rem;">
+                        Выход нейрона: y = 0.73
+                    </p>
+                </div>
+
+                <h3>Функции активации</h3>
+                <div class="canvas-container">
+                    <canvas id="activationCanvas" width="700" height="250"></canvas>
+                </div>
+
+                <div class="comparison-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="comparison-item">
+                        <h4>Сигмоида</h4>
+                        <div class="formula">f(x) = 1 / (1 + e<sup>-x</sup>)</div>
+                        <p>Выход: (0, 1)</p>
+                    </div>
+                    <div class="comparison-item">
+                        <h4>Гиперболический тангенс</h4>
+                        <div class="formula">f(x) = tanh(x)</div>
+                        <p>Выход: (-1, 1)</p>
+                    </div>
+                    <div class="comparison-item highlight">
+                        <h4>ReLU</h4>
+                        <div class="formula">f(x) = max(0, x)</div>
+                        <p>Выход: [0, ∞)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Многослойная сеть -->
+            <section class="animate-fade-in-up">
+                <h2>5.3 Многослойные нейронные сети</h2>
+
+                <p>Многослойный персептрон состоит из нескольких слоёв нейронов:</p>
+
+                <div class="canvas-container">
+                    <canvas id="mlpCanvas" width="700" height="400"></canvas>
+                    <div class="canvas-controls">
+                        <div style="flex: 1; display: flex; gap: 1rem; align-items: center;">
+                            <label>Входы:</label>
+                            <input type="number" id="mlpInput1" value="0.5" min="0" max="1" step="0.1"
+                                   style="width: 60px; padding: 0.5rem;">
+                            <input type="number" id="mlpInput2" value="0.8" min="0" max="1" step="0.1"
+                                   style="width: 60px; padding: 0.5rem;">
+                            <input type="number" id="mlpInput3" value="0.2" min="0" max="1" step="0.1"
+                                   style="width: 60px; padding: 0.5rem;">
+                        </div>
+                        <button class="btn-start" onclick="runMLP()">▶️ Прямой проход</button>
+                        <button class="btn-reset" onclick="resetMLP()">🔄 Сброс</button>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <h4><span class="icon">📐</span> Матричное представление</h4>
+                    <div class="formula">
+                        O = f(W₂ · f(W₁ · X))
+                    </div>
+                    <p>где X — вектор входов, W₁, W₂ — матрицы весов, f — функция активации</p>
+                </div>
+            </section>
+
+            <!-- Обучение -->
+            <section class="animate-fade-in-up">
+                <h2>5.4 Обучение нейронных сетей</h2>
+
+                <h3>Алгоритм обратного распространения ошибки (Backpropagation)</h3>
+
+                <div class="timeline">
+                    <div class="timeline-item active">
+                        <h4>Шаг 1: Инициализация</h4>
+                        <p>Случайная инициализация весов w<sub>ij</sub></p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Шаг 2: Прямой проход</h4>
+                        <p>Вычисление выходов для обучающего примера</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Шаг 3: Вычисление ошибки</h4>
+                        <div class="formula">E = ½ Σ(d<sub>j</sub> - y<sub>j</sub>)²</div>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Шаг 4: Обратный проход</h4>
+                        <p>Вычисление локальных ошибок δ для каждого слоя</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Шаг 5: Коррекция весов</h4>
+                        <div class="formula">Δw<sub>ij</sub> = η · δ<sub>j</sub> · o<sub>i</sub></div>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Шаг 6: Повторение</h4>
+                        <p>Переход к следующему примеру, пока ошибка не станет достаточно малой</p>
+                    </div>
+                </div>
+
+                <h3>Визуализация обучения</h3>
+                <div class="canvas-container">
+                    <canvas id="trainingCanvas" width="700" height="300"></canvas>
+                    <div class="canvas-controls">
+                        <button class="btn-start" onclick="startTraining()">▶️ Обучение</button>
+                        <button class="btn-reset" onclick="resetTraining()">🔄 Сброс</button>
+                        <span id="trainingStatus" style="margin-left: 1rem;">Эпоха: 0 | Ошибка: 1.000</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Применение -->
+            <section class="animate-fade-in-up">
+                <h2>5.5 Применение нейронных сетей</h2>
+
+                <div class="chapters-grid">
+                    <div class="chapter-card effect-card" style="cursor: default;">
+                        <h3>🔮 Прогнозирование</h3>
+                        <p>Предсказание временных рядов, финансовый анализ</p>
+                    </div>
+                    <div class="chapter-card effect-card" style="cursor: default;">
+                        <h3>🖼️ Распознавание образов</h3>
+                        <p>Компьютерное зрение, OCR, биометрия</p>
+                    </div>
+                    <div class="chapter-card effect-card" style="cursor: default;">
+                        <h3>📊 Классификация</h3>
+                        <p>Диагностика, фильтрация спама, рекомендации</p>
+                    </div>
+                    <div class="chapter-card effect-card" style="cursor: default;">
+                        <h3>🎮 Управление</h3>
+                        <p>Робототехника, автопилот, игровые агенты</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Тест -->
+            <section class="animate-fade-in-up">
+                <h2>Проверьте свои знания</h2>
+                <div id="chapter5Quiz" class="quiz-container"></div>
+            </section>
+
+            <!-- Навигация -->
+            <section class="chapter-navigation">
+                <a href="chapter4.html" class="btn-primary" style="background: var(--text-light);">← Глава 4</a>
+                <a href="interactive.html" class="btn-primary" style="background: var(--success-color);">🎮 Практика</a>
+                <a href="glossary.html" class="btn-primary">Глоссарий →</a>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>© 2024 ТГТУ. Учебное пособие по дисциплине "Базы знаний"</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/animations.js"></script>
+    <script>
+        // ========== Биологический нейрон ==========
+        function drawBioNeuron() {
+            const canvas = document.getElementById('bioNeuronCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Дендриты (входы)
+            ctx.strokeStyle = '#27ae60';
+            ctx.lineWidth = 3;
+            for (let i = 0; i < 5; i++) {
+                const startY = 50 + i * 50;
+                ctx.beginPath();
+                ctx.moveTo(50, startY);
+
+                // Ветвистая структура
+                ctx.bezierCurveTo(100, startY - 20, 150, startY + 20, 200, 150);
+                ctx.stroke();
+
+                // Маленькие ответвления
+                ctx.beginPath();
+                ctx.moveTo(80, startY - 10);
+                ctx.lineTo(60, startY - 25);
+                ctx.stroke();
+            }
+
+            // Тело клетки
+            const gradient = ctx.createRadialGradient(250, 150, 0, 250, 150, 50);
+            gradient.addColorStop(0, '#3498db');
+            gradient.addColorStop(1, '#2980b9');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(250, 150, 50, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#1a5276';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Ядро
+            ctx.fillStyle = '#1a5276';
+            ctx.beginPath();
+            ctx.arc(250, 150, 20, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Аксон
+            ctx.strokeStyle = '#e74c3c';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(300, 150);
+            ctx.bezierCurveTo(400, 150, 450, 100, 550, 100);
+            ctx.stroke();
+
+            // Миелиновые оболочки
+            ctx.fillStyle = '#f1c40f';
+            for (let i = 0; i < 5; i++) {
+                ctx.beginPath();
+                const x = 350 + i * 45;
+                ctx.ellipse(x, 130 - i * 5, 15, 8, -0.3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Синапсы
+            ctx.fillStyle = '#9b59b6';
+            for (let i = 0; i < 3; i++) {
+                ctx.beginPath();
+                ctx.arc(560 + i * 30, 100 - i * 20, 8, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Подписи
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 12px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText('Дендриты', 80, 280);
+            ctx.fillText('Тело клетки', 250, 220);
+            ctx.fillText('Аксон', 450, 170);
+            ctx.fillText('Синапсы', 590, 60);
+        }
+
+        // ========== Искусственный нейрон ==========
+        const neuronWeights = [0.6, 0.3, -0.5];
+        const neuronBias = 0.1;
+
+        function sigmoid(x) {
+            return 1 / (1 + Math.exp(-x));
+        }
+
+        function updateNeuron() {
+            const x1 = document.getElementById('x1').value / 100;
+            const x2 = document.getElementById('x2').value / 100;
+            const x3 = document.getElementById('x3').value / 100;
+
+            document.getElementById('x1val').textContent = x1.toFixed(2);
+            document.getElementById('x2val').textContent = x2.toFixed(2);
+            document.getElementById('x3val').textContent = x3.toFixed(2);
+
+            const sum = x1 * neuronWeights[0] + x2 * neuronWeights[1] + x3 * neuronWeights[2] + neuronBias;
+            const output = sigmoid(sum);
+
+            document.getElementById('neuronOutput').textContent = `Выход нейрона: y = ${output.toFixed(3)}`;
+
+            drawArtificialNeuron(x1, x2, x3, output);
+        }
+
+        function drawArtificialNeuron(x1, x2, x3, output) {
+            const canvas = document.getElementById('artificialNeuronCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const inputs = [x1, x2, x3];
+            const inputY = [100, 175, 250];
+
+            // Входные узлы и связи
+            inputs.forEach((val, i) => {
+                // Связь
+                const weight = neuronWeights[i];
+                ctx.strokeStyle = weight > 0 ? `rgba(39, 174, 96, ${Math.abs(weight)})` :
+                                               `rgba(231, 76, 60, ${Math.abs(weight)})`;
+                ctx.lineWidth = 2 + Math.abs(weight) * 5;
+                ctx.beginPath();
+                ctx.moveTo(130, inputY[i]);
+                ctx.lineTo(300, 175);
+                ctx.stroke();
+
+                // Вес
+                ctx.fillStyle = '#2c3e50';
+                ctx.font = '12px Segoe UI';
+                ctx.textAlign = 'center';
+                ctx.fillText(`w${i+1}=${weight}`, 200, inputY[i] - 10);
+
+                // Входной узел
+                const gradient = ctx.createRadialGradient(80, inputY[i], 0, 80, inputY[i], 30);
+                gradient.addColorStop(0, `rgba(52, 152, 219, ${0.3 + val * 0.7})`);
+                gradient.addColorStop(1, `rgba(41, 128, 185, ${0.5 + val * 0.5})`);
+
+                ctx.beginPath();
+                ctx.arc(80, inputY[i], 30, 0, Math.PI * 2);
+                ctx.fillStyle = gradient;
+                ctx.fill();
+                ctx.strokeStyle = '#2980b9';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 14px Segoe UI';
+                ctx.fillText(`x${i+1}`, 80, inputY[i] + 5);
+                ctx.font = '12px Segoe UI';
+                ctx.fillText(val.toFixed(2), 80, inputY[i] + 20);
+            });
+
+            // Нейрон (сумматор)
+            const neuronGradient = ctx.createRadialGradient(350, 175, 0, 350, 175, 50);
+            neuronGradient.addColorStop(0, '#f39c12');
+            neuronGradient.addColorStop(1, '#d35400');
+
+            ctx.beginPath();
+            ctx.arc(350, 175, 50, 0, Math.PI * 2);
+            ctx.fillStyle = neuronGradient;
+            ctx.fill();
+            ctx.strokeStyle = '#c0392b';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 16px Segoe UI';
+            ctx.fillText('Σ + f', 350, 180);
+
+            // Bias
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = '12px Segoe UI';
+            ctx.fillText(`θ = ${neuronBias}`, 350, 240);
+
+            // Связь к выходу
+            ctx.strokeStyle = '#27ae60';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(400, 175);
+            ctx.lineTo(550, 175);
+            ctx.stroke();
+
+            // Стрелка
+            ctx.beginPath();
+            ctx.moveTo(550, 175);
+            ctx.lineTo(540, 165);
+            ctx.lineTo(540, 185);
+            ctx.closePath();
+            ctx.fillStyle = '#27ae60';
+            ctx.fill();
+
+            // Выход
+            const outGradient = ctx.createRadialGradient(600, 175, 0, 600, 175, 35);
+            outGradient.addColorStop(0, `rgba(39, 174, 96, ${0.3 + output * 0.7})`);
+            outGradient.addColorStop(1, `rgba(30, 132, 73, ${0.5 + output * 0.5})`);
+
+            ctx.beginPath();
+            ctx.arc(600, 175, 35, 0, Math.PI * 2);
+            ctx.fillStyle = outGradient;
+            ctx.fill();
+            ctx.strokeStyle = '#1e8449';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 14px Segoe UI';
+            ctx.fillText('y', 600, 170);
+            ctx.font = '12px Segoe UI';
+            ctx.fillText(output.toFixed(3), 600, 190);
+        }
+
+        // ========== Функции активации ==========
+        function drawActivationFunctions() {
+            const canvas = document.getElementById('activationCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const width = canvas.width;
+            const height = canvas.height;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const scale = 30;
+
+            // Оси
+            ctx.strokeStyle = '#bdc3c7';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, height);
+            ctx.stroke();
+
+            // Подписи осей
+            ctx.fillStyle = '#7f8c8d';
+            ctx.font = '12px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText('x', width - 20, centerY + 15);
+            ctx.fillText('f(x)', centerX + 20, 20);
+
+            // Функции
+            const functions = [
+                { name: 'Sigmoid', color: '#3498db', fn: x => 1 / (1 + Math.exp(-x)) },
+                { name: 'Tanh', color: '#27ae60', fn: x => Math.tanh(x) },
+                { name: 'ReLU', color: '#e74c3c', fn: x => Math.max(0, x) }
+            ];
+
+            functions.forEach((func, index) => {
+                ctx.strokeStyle = func.color;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+
+                for (let px = 0; px < width; px++) {
+                    const x = (px - centerX) / scale;
+                    let y = func.fn(x);
+
+                    // Ограничение для ReLU
+                    if (func.name === 'ReLU') y = Math.min(y, 3);
+
+                    const py = centerY - y * scale;
+
+                    if (px === 0) {
+                        ctx.moveTo(px, py);
+                    } else {
+                        ctx.lineTo(px, py);
+                    }
+                }
+                ctx.stroke();
+
+                // Легенда
+                ctx.fillStyle = func.color;
+                ctx.fillRect(width - 120, 20 + index * 25, 20, 3);
+                ctx.fillStyle = '#2c3e50';
+                ctx.textAlign = 'left';
+                ctx.fillText(func.name, width - 90, 25 + index * 25);
+            });
+        }
+
+        // ========== Многослойная сеть ==========
+        let mlpNetwork;
+
+        function initMLP() {
+            mlpNetwork = new NeuralNetworkAnimation('mlpCanvas');
+            mlpNetwork.init([3, 4, 2]);
+        }
+
+        function runMLP() {
+            const inputs = [
+                parseFloat(document.getElementById('mlpInput1').value),
+                parseFloat(document.getElementById('mlpInput2').value),
+                parseFloat(document.getElementById('mlpInput3').value)
+            ];
+            mlpNetwork.forward(inputs);
+        }
+
+        function resetMLP() {
+            mlpNetwork.reset();
+        }
+
+        // ========== Обучение ==========
+        let trainingInterval;
+        let trainingEpoch = 0;
+        let trainingError = 1;
+        let errorHistory = [];
+
+        function startTraining() {
+            if (trainingInterval) clearInterval(trainingInterval);
+
+            trainingEpoch = 0;
+            trainingError = 1;
+            errorHistory = [1];
+
+            trainingInterval = setInterval(() => {
+                trainingEpoch++;
+                trainingError *= 0.95 + Math.random() * 0.03;
+                trainingError = Math.max(0.01, trainingError);
+                errorHistory.push(trainingError);
+
+                if (errorHistory.length > 50) errorHistory.shift();
+
+                document.getElementById('trainingStatus').textContent =
+                    `Эпоха: ${trainingEpoch} | Ошибка: ${trainingError.toFixed(4)}`;
+
+                drawTrainingProgress();
+
+                if (trainingError < 0.02 || trainingEpoch > 200) {
+                    clearInterval(trainingInterval);
+                    document.getElementById('trainingStatus').textContent += ' ✓ Обучение завершено!';
+                }
+            }, 100);
+        }
+
+        function resetTraining() {
+            if (trainingInterval) clearInterval(trainingInterval);
+            trainingEpoch = 0;
+            trainingError = 1;
+            errorHistory = [];
+            document.getElementById('trainingStatus').textContent = 'Эпоха: 0 | Ошибка: 1.000';
+
+            const canvas = document.getElementById('trainingCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#7f8c8d';
+            ctx.font = '14px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText('Нажмите "Обучение" для начала', 350, 150);
+        }
+
+        function drawTrainingProgress() {
+            const canvas = document.getElementById('trainingCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const padding = { top: 30, right: 30, bottom: 40, left: 60 };
+            const plotWidth = canvas.width - padding.left - padding.right;
+            const plotHeight = canvas.height - padding.top - padding.bottom;
+
+            // Фон
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(padding.left, padding.top, plotWidth, plotHeight);
+
+            // Сетка
+            ctx.strokeStyle = '#dee2e6';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 5; i++) {
+                const y = padding.top + plotHeight * i / 5;
+                ctx.beginPath();
+                ctx.moveTo(padding.left, y);
+                ctx.lineTo(padding.left + plotWidth, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#6c757d';
+                ctx.font = '11px Segoe UI';
+                ctx.textAlign = 'right';
+                ctx.fillText((1 - i / 5).toFixed(1), padding.left - 5, y + 4);
+            }
+
+            // Оси
+            ctx.strokeStyle = '#2c3e50';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padding.left, padding.top);
+            ctx.lineTo(padding.left, padding.top + plotHeight);
+            ctx.lineTo(padding.left + plotWidth, padding.top + plotHeight);
+            ctx.stroke();
+
+            // Подписи
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = '12px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText('Эпоха', padding.left + plotWidth / 2, canvas.height - 10);
+
+            ctx.save();
+            ctx.translate(15, padding.top + plotHeight / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('Ошибка', 0, 0);
+            ctx.restore();
+
+            // Заголовок
+            ctx.font = 'bold 14px Segoe UI';
+            ctx.fillText('Процесс обучения', canvas.width / 2, 20);
+
+            // График ошибки
+            if (errorHistory.length > 1) {
+                ctx.strokeStyle = '#e74c3c';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+
+                errorHistory.forEach((error, i) => {
+                    const x = padding.left + (i / (errorHistory.length - 1)) * plotWidth;
+                    const y = padding.top + (1 - error) * plotHeight;
+
+                    if (i === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                });
+                ctx.stroke();
+
+                // Заливка под графиком
+                ctx.lineTo(padding.left + plotWidth, padding.top + plotHeight);
+                ctx.lineTo(padding.left, padding.top + plotHeight);
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(231, 76, 60, 0.1)';
+                ctx.fill();
+
+                // Текущая точка
+                const lastX = padding.left + plotWidth;
+                const lastY = padding.top + (1 - errorHistory[errorHistory.length - 1]) * plotHeight;
+                ctx.beginPath();
+                ctx.arc(lastX, lastY, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#e74c3c';
+                ctx.fill();
+            }
+        }
+
+        // ========== Тест ==========
+        const chapter5Questions = [
+            {
+                question: "Какой элемент биологического нейрона соответствует выходу искусственного нейрона?",
+                options: ["Дендриты", "Синапсы", "Аксон", "Ядро"],
+                correct: 2,
+                explanation: "Аксон передаёт выходной сигнал от нейрона к другим нейронам."
+            },
+            {
+                question: "Какая функция активации возвращает значения в диапазоне (0, 1)?",
+                options: ["ReLU", "Сигмоида", "Тангенс", "Линейная"],
+                correct: 1,
+                explanation: "Сигмоида σ(x) = 1/(1+e^(-x)) всегда даёт значения от 0 до 1."
+            },
+            {
+                question: "Что происходит при обратном распространении ошибки?",
+                options: [
+                    "Сигнал идёт от входов к выходам",
+                    "Веса корректируются на основе ошибки",
+                    "Нейроны удаляются из сети",
+                    "Добавляются новые слои"
+                ],
+                correct: 1,
+                explanation: "Backpropagation вычисляет градиент ошибки и корректирует веса."
+            },
+            {
+                question: "Какой слой нейронной сети называется скрытым?",
+                options: [
+                    "Входной слой",
+                    "Выходной слой",
+                    "Слой между входным и выходным",
+                    "Все слои"
+                ],
+                correct: 2,
+                explanation: "Скрытые слои расположены между входным и выходным слоями."
+            }
+        ];
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            drawBioNeuron();
+            updateNeuron();
+            drawActivationFunctions();
+            initMLP();
+            resetTraining();
+
+            // Инициализация теста
+            if (typeof Quiz !== 'undefined') {
+                new Quiz('chapter5Quiz', chapter5Questions);
+            }
+        });
+    </script>
+</body>
+</html>

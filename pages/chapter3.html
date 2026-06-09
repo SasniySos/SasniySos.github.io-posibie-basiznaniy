@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Глава 3: Нечёткие множества | Базы знаний</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1>Глава 3</h1>
+            <p class="subtitle">Представление знаний в виде нечётких высказываний</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="chapter1.html">Введение в ЭС</a></li>
+                <li><a href="chapter2.html">Представление знаний</a></li>
+                <li><a href="chapter3.html" class="active">Нечёткие множества</a></li>
+                <li><a href="chapter4.html">Принятие решений</a></li>
+                <li><a href="chapter5.html">Нейронные сети</a></li>
+                <li><a href="glossary.html">Глоссарий</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Введение -->
+            <section class="animate-fade-in-up">
+                <h2>Зачем нужна нечёткая логика?</h2>
+
+                <div class="note">
+                    <p>Часто эксперт предоставляет информацию качественного характера:</p>
+                    <ul>
+                        <li><em>"Если концентрация кислоты <strong>мала</strong>..."</em></li>
+                        <li><em>"Если температура раствора <strong>высокая</strong>..."</em></li>
+                    </ul>
+                    <p>Что значит "мала" или "высокая"? Это <strong>нечёткие понятия</strong>.</p>
+                </div>
+
+                <div class="comparison-grid">
+                    <div class="comparison-item">
+                        <h4>Чёткая логика</h4>
+                        <p>Элемент либо принадлежит множеству (1), либо нет (0)</p>
+                        <div class="formula">μ(x) ∈ {0, 1}</div>
+                    </div>
+                    <div class="comparison-item highlight">
+                        <h4>Нечёткая логика</h4>
+                        <p>Элемент может принадлежать множеству частично</p>
+                        <div class="formula">μ(x) ∈ [0, 1]</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Нечёткие множества -->
+            <section class="animate-fade-in-up">
+                <h2>3.1 Нечёткие множества</h2>
+
+                <div class="important">
+                    <strong>Нечёткое множество</strong> Ã на универсальном множестве X — это
+                    совокупность пар вида: Ã = {⟨μ_A(x), x⟩}, где μ_A: X → [0,1] —
+                    <strong>функция принадлежности</strong>.
+                </div>
+
+                <h3>Пример</h3>
+                <p>Пусть X = {10, 11, 12, ..., 40} — толщины изделия в мм.</p>
+                <p>Нечёткое множество "малая толщина":</p>
+
+                <div class="code-block">
+Ã = {1/10, 0.9/11, 0.8/12, 0.7/13, 0.5/14, 0.3/15, 0.1/16, 0/17, ...}
+
+Носитель: S_A = {10, 11, 12, 13, 14, 15, 16}
+                </div>
+
+                <!-- Интерактивная визуализация -->
+                <div class="canvas-container">
+                    <h4>Визуализация нечёткого множества "Малая толщина"</h4>
+                    <canvas id="fuzzySetCanvas" width="600" height="250"></canvas>
+                </div>
+            </section>
+
+            <!-- Операции -->
+            <section class="animate-fade-in-up">
+                <h2>3.2 Операции над нечёткими множествами</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">Объединение (ИЛИ)</div>
+                        <div class="accordion-content">
+                            <div class="formula">μ_{A∪B}(x) = max{μ_A(x), μ_B(x)}</div>
+                            <p>Берём максимальную степень принадлежности из двух множеств.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">Пересечение (И)</div>
+                        <div class="accordion-content">
+                            <div class="formula">μ_{A∩B}(x) = min{μ_A(x), μ_B(x)}</div>
+                            <p>Берём минимальную степень принадлежности.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">Дополнение (НЕ)</div>
+                        <div class="accordion-content">
+                            <div class="formula">μ_{¬A}(x) = 1 - μ_A(x)</div>
+                            <p>Инвертируем степень принадлежности.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">Концентрация (ОЧЕНЬ)</div>
+                        <div class="accordion-content">
+                            <div class="formula">CON(Ã) = {μ_A²(x) / x}</div>
+                            <p>Снижает степень нечёткости (усиливает понятие).</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">Растяжение (СЛЕГКА)</div>
+                        <div class="accordion-content">
+                            <div class="formula">DIL(Ã) = {√μ_A(x) / x}</div>
+                            <p>Повышает степень нечёткости (ослабляет понятие).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Интерактивная демонстрация операций -->
+                <div class="canvas-container">
+                    <h4>Демонстрация операций над нечёткими множествами</h4>
+                    <canvas id="fuzzyOpsCanvas" width="700" height="300"></canvas>
+                    <div class="canvas-controls">
+                        <button class="btn-step" onclick="showOperation('union')">A ∪ B (ИЛИ)</button>
+                        <button class="btn-step" onclick="showOperation('intersection')">A ∩ B (И)</button>
+                        <button class="btn-step" onclick="showOperation('complement')">¬A (НЕ)</button>
+                        <button class="btn-step" onclick="showOperation('concentration')">ОЧЕНЬ A</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Лингвистические переменные -->
+            <section class="animate-fade-in-up">
+                <h2>3.3 Лингвистические переменные</h2>
+
+                <p><strong>Лингвистическая переменная</strong> — это пятёрка:</p>
+                <div class="formula">⟨β, T, X, G, M⟩</div>
+
+                <table class="styled-table">
+                    <tr>
+                        <th>Символ</th>
+                        <th>Название</th>
+                        <th>Пример</th>
+                    </tr>
+                    <tr>
+                        <td>β</td>
+                        <td>Наименование переменной</td>
+                        <td>"Температура"</td>
+                    </tr>
+                    <tr>
+                        <td>T</td>
+                        <td>Терм-множество (базовые значения)</td>
+                        <td>{низкая, средняя, высокая}</td>
+                    </tr>
+                    <tr>
+                        <td>X</td>
+                        <td>Область определения</td>
+                        <td>[0, 100] °C</td>
+                    </tr>
+                    <tr>
+                        <td>G</td>
+                        <td>Синтаксическая процедура</td>
+                        <td>И, ИЛИ, НЕ, ОЧЕНЬ...</td>
+                    </tr>
+                    <tr>
+                        <td>M</td>
+                        <td>Семантическая процедура</td>
+                        <td>Правила вычисления μ</td>
+                    </tr>
+                </table>
+
+                <h3>Интерактивный пример: Температура</h3>
+                <div class="canvas-container">
+                    <canvas id="lingVarCanvas" width="700" height="300"></canvas>
+                    <div class="value-slider-container">
+                        <label>
+                            Температура: <span id="lingValue" class="slider-value">50°C</span>
+                        </label>
+                        <input type="range" id="lingSlider" class="value-slider"
+                               min="0" max="100" value="50">
+                    </div>
+                    <div id="lingInterpretation" class="info-panel">
+                        <h4>Интерпретация значения</h4>
+                        <p>При температуре 50°C: μ(Средняя) = 1.00</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Функции принадлежности -->
+            <section class="animate-fade-in-up">
+                <h2>3.4 Типы функций принадлежности</h2>
+
+                <div class="chapters-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="chapter-card effect-card" style="cursor: default;">
+                        <h3>Треугольная</h3>
+                        <svg viewBox="0 0 100 60" style="width: 100%; height: 80px;">
+                            <polyline points="10,55 50,10 90,55" fill="rgba(52,152,219,0.3)" stroke="#3498db" stroke-width="2"/>
+                            <line x1="10" y1="55" x2="90" y2="55" stroke="#ccc"/>
+                            <line x1="10" y1="55" x2="10" y2="10" stroke="#ccc"/>
+                        </svg>
+                        <div class="formula" style="font-size: 0.9rem;">μ(x) = max(0, min((x-a)/(b-a), (c-x)/(c-b)))</div>
+                    </div>
+
+                    <div class="chapter-card effect-card" style="cursor: default;">
+                        <h3>Трапециевидная</h3>
+                        <svg viewBox="0 0 100 60" style="width: 100%; height: 80px;">
+                            <polyline points="10,55 25,10 75,10 90,55" fill="rgba(39,174,96,0.3)" stroke="#27ae60" stroke-width="2"/>
+                            <line x1="10" y1="55" x2="90" y2="55" stroke="#ccc"/>
+                            <line x1="10" y1="55" x2="10" y2="10" stroke="#ccc"/>
+                        </svg>
+                        <div class="formula" style="font-size: 0.9rem;">Параметры: a, b, c, d</div>
+                    </div>
+
+                    <div class="chapter-card effect-card" style="cursor: default;">
+                        <h3>Гауссова</h3>
+                        <svg viewBox="0 0 100 60" style="width: 100%; height: 80px;">
+                            <path d="M10,55 C20,55 35,10 50,10 C65,10 80,55 90,55" fill="rgba(231,76,60,0.3)" stroke="#e74c3c" stroke-width="2"/>
+                            <line x1="10" y1="55" x2="90" y2="55" stroke="#ccc"/>
+                            <line x1="10" y1="55" x2="10" y2="10" stroke="#ccc"/>
+                        </svg>
+                        <div class="formula" style="font-size: 0.9rem;">μ(x) = exp(-0.5·((x-c)/σ)²)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Нечёткие высказывания -->
+            <section class="animate-fade-in-up">
+                <h2>3.5 Нечёткие высказывания</h2>
+
+                <p>Нечёткие высказывания имеют вид:</p>
+
+                <div class="code-block">
+<span class="keyword">1. Простое высказывание:</span>
+   β есть α
+   Пример: "Давление большое"
+
+<span class="keyword">2. С модификатором:</span>
+   β есть m·α
+   Пример: "Давление ОЧЕНЬ большое"
+
+<span class="keyword">3. Составное высказывание:</span>
+   ЕСЛИ β₁ есть α₁ И β₂ есть α₂ ТО γ есть δ
+   Пример: "ЕСЛИ давление большое И температура высокая
+            ТО режим критический"
+                </div>
+
+                <h3>Правила преобразования</h3>
+                <table class="styled-table">
+                    <tr>
+                        <th>Форма</th>
+                        <th>Преобразование</th>
+                    </tr>
+                    <tr>
+                        <td>A ИЛИ B</td>
+                        <td>μ = max(μ_A, μ_B) — объединение</td>
+                    </tr>
+                    <tr>
+                        <td>A И B</td>
+                        <td>μ = min(μ_A, μ_B) — пересечение</td>
+                    </tr>
+                    <tr>
+                        <td>НЕ A</td>
+                        <td>μ = 1 - μ_A — дополнение</td>
+                    </tr>
+                    <tr>
+                        <td>ОЧЕНЬ A</td>
+                        <td>μ = μ_A² — концентрация</td>
+                    </tr>
+                    <tr>
+                        <td>СЛЕГКА A</td>
+                        <td>μ = √μ_A — растяжение</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Практический пример -->
+            <section class="animate-fade-in-up">
+                <h2>3.6 Практический пример</h2>
+
+                <div class="info-panel">
+                    <h4><span class="icon">🔬</span> Задача</h4>
+                    <p>Определить конструкцию аппарата, если концентрация кислоты – 25%,
+                    а температура раствора 30-40°C.</p>
+                </div>
+
+                <div class="code-block">
+<span class="comment">// Экспертные правила:</span>
+
+<span class="keyword">Правило 1:</span>
+ЕСЛИ концентрация кислоты МАЛА И температура НЕ ВЫСОКАЯ
+ТО выбирается ПЕРВЫЙ вариант конструкции
+
+<span class="keyword">Правило 2:</span>
+ЕСЛИ концентрация кислоты МАЛА И температура ВЫСОКАЯ
+ТО выбирается ВТОРОЙ вариант конструкции
+
+<span class="keyword">Правило 3:</span>
+ЕСЛИ концентрация кислоты БОЛЬШАЯ И температура ВЫСОКАЯ
+ТО выбирается ТРЕТИЙ вариант конструкции
+                </div>
+
+                <!-- Интерактивный решатель -->
+                <div class="demo-container" style="grid-template-columns: 1fr;">
+                    <div class="demo-panel">
+                        <h4>Введите параметры:</h4>
+                        <div class="fact-input">
+                            <label>Концентрация кислоты (%):</label>
+                            <input type="range" id="acidConc" min="0" max="100" value="25"
+                                   oninput="updateFuzzyDemo()">
+                            <span id="acidConcValue">25%</span>
+                        </div>
+                        <div class="fact-input">
+                            <label>Температура (°C):</label>
+                            <input type="range" id="acidTemp" min="0" max="100" value="35"
+                                   oninput="updateFuzzyDemo()">
+                            <span id="acidTempValue">35°C</span>
+                        </div>
+                        <button class="btn-primary" onclick="solveFuzzyProblem()">
+                            Определить конструкцию
+                        </button>
+                    </div>
+                    <div id="fuzzyResult" class="result-panel">
+                        <h4>Результат нечёткого вывода:</h4>
+                        <div id="fuzzyOutput">Нажмите кнопку для расчёта</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Тест -->
+            <section class="animate-fade-in-up">
+                <h2>Проверьте свои знания</h2>
+                <div id="quizContainer" class="quiz-container"></div>
+            </section>
+
+            <!-- Навигация -->
+            <section class="chapter-navigation">
+                <a href="chapter2.html" class="btn-primary" style="background: var(--text-light);">← Глава 2</a>
+                <a href="interactive.html" class="btn-primary" style="background: var(--success-color);">🎮 Интерактивные примеры</a>
+                <a href="chapter4.html" class="btn-primary">Глава 4 →</a>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>© 2024 ТГТУ. Учебное пособие по дисциплине "Базы знаний"</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/animations.js"></script>
+    <script>
+        // ========== Инициализация ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            initFuzzySetVisualization();
+            initFuzzyOperations();
+            initLinguisticVariable();
+            initQuiz();
+        });
+
+        // ========== Визуализация нечёткого множества ==========
+        function initFuzzySetVisualization() {
+            const canvas = document.getElementById('fuzzySetCanvas');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const padding = { top: 30, right: 30, bottom: 40, left: 50 };
+
+            // Данные нечёткого множества "малая толщина"
+            const data = [
+                {x: 10, mu: 1.0},
+                {x: 11, mu: 0.9},
+                {x: 12, mu: 0.8},
+                {x: 13, mu: 0.7},
+                {x: 14, mu: 0.5},
+                {x: 15, mu: 0.3},
+                {x: 16, mu: 0.1},
+                {x: 17, mu: 0},
+                {x: 20, mu: 0},
+                {x: 25, mu: 0},
+                {x: 30, mu: 0}
+            ];
+
+            const plotWidth = width - padding.left - padding.right;
+            const plotHeight = height - padding.top - padding.bottom;
+
+            // Фон
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, width, height);
+
+            // Заголовок
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 14px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText('Нечёткое множество "Малая толщина"', width / 2, 20);
+
+            // Сетка
+            ctx.strokeStyle = '#dee2e6';
+            ctx.lineWidth = 1;
+
+            for (let i = 0; i <= 10; i++) {
+                const y = padding.top + plotHeight * (1 - i / 10);
+                ctx.beginPath();
+                ctx.moveTo(padding.left, y);
+                ctx.lineTo(padding.left + plotWidth, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#6c757d';
+                ctx.font = '11px Segoe UI';
+                ctx.textAlign = 'right';
+                ctx.fillText((i / 10).toFixed(1), padding.left - 5, y + 4);
+            }
+
+            // Оси
+            ctx.strokeStyle = '#2c3e50';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padding.left, padding.top);
+            ctx.lineTo(padding.left, padding.top + plotHeight);
+            ctx.lineTo(padding.left + plotWidth, padding.top + plotHeight);
+            ctx.stroke();
+
+            // Подписи осей
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = '12px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText('Толщина (мм)', padding.left + plotWidth / 2, height - 5);
+
+            ctx.save();
+            ctx.translate(15, padding.top + plotHeight / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('μ(x)', 0, 0);
+            ctx.restore();
+
+            // Рисуем столбики
+            const barWidth = plotWidth / 25;
+
+            data.forEach((point, index) => {
+                const x = padding.left + (point.x - 8) * (plotWidth / 25);
+                const barHeight = point.mu * plotHeight;
+                const y = padding.top + plotHeight - barHeight;
+
+                // Градиент для столбика
+                const gradient = ctx.createLinearGradient(x, y, x, y + barHeight);
+                gradient.addColorStop(0, '#3498db');
+                gradient.addColorStop(1, '#2980b9');
+
+                ctx.fillStyle = gradient;
+                ctx.fillRect(x, y, barWidth - 2, barHeight);
+
+                // Подпись x
+                ctx.fillStyle = '#2c3e50';
+                ctx.font = '10px Segoe UI';
+                ctx.textAlign = 'center';
+                ctx.fillText(point.x.toString(), x + barWidth / 2, padding.top + plotHeight + 15);
+
+                // Значение μ над столбиком
+                if (point.mu > 0) {
+                    ctx.fillStyle = '#e74c3c';
+                    ctx.font = 'bold 10px Segoe UI';
+                    ctx.fillText(point.mu.toFixed(1), x + barWidth / 2, y - 5);
+                }
+            });
+        }
+
+        // ========== Операции над нечёткими множествами ==========
+        let currentOperation = 'union';
+
+        function initFuzzyOperations() {
+            showOperation('union');
+        }
+
+        function showOperation(operation) {
+            currentOperation = operation;
+            const canvas = document.getElementById('fuzzyOpsCanvas');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const padding = { top: 40, right: 30, bottom: 50, left: 50 };
+            const plotWidth = width - padding.left - padding.right;
+            const plotHeight = height - padding.top - padding.bottom;
+
+            // Очистка
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, width, height);
+
+            // Функции принадлежности A и B
+            const muA = (x) => Math.max(0, 1 - Math.abs(x - 30) / 30); // Треугольная, центр 30
+            const muB = (x) => Math.max(0, 1 - Math.abs(x - 70) / 30); // Треугольная, центр 70
+
+            // Результирующая функция
+            let muResult, title, color;
+
+            switch(operation) {
+                case 'union':
+                    muResult = (x) => Math.max(muA(x), muB(x));
+                    title = 'Объединение A ∪ B (ИЛИ): μ = max(μA, μB)';
+                    color = '#9b59b6';
+                    break;
+                case 'intersection':
+                    muResult = (x) => Math.min(muA(x), muB(x));
+                    title = 'Пересечение A ∩ B (И): μ = min(μA, μB)';
+                    color = '#e67e22';
+                    break;
+                case 'complement':
+                    muResult = (x) => 1 - muA(x);
+                    title = 'Дополнение ¬A (НЕ): μ = 1 - μA';
+                    color = '#1abc9c';
+                    break;
+                case 'concentration':
+                    muResult = (x) => Math.pow(muA(x), 2);
+                    title = 'Концентрация ОЧЕНЬ A: μ = μA²';
+                    color = '#e74c3c';
+                    break;
+            }
+
+            // Заголовок
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 14px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText(title, width / 2, 25);
+
+            // Сетка
+            ctx.strokeStyle = '#dee2e6';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const y = padding.top + plotHeight * (1 - i / 10);
+                ctx.beginPath();
+                ctx.moveTo(padding.left, y);
+                ctx.lineTo(padding.left + plotWidth, y);
+                ctx.stroke();
+            }
+
+            // Оси
+            ctx.strokeStyle = '#2c3e50';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padding.left, padding.top);
+            ctx.lineTo(padding.left, padding.top + plotHeight);
+            ctx.lineTo(padding.left + plotWidth, padding.top + plotHeight);
+            ctx.stroke();
+
+            // Рисуем множество A
+            ctx.beginPath();
+            ctx.strokeStyle = '#3498db';
+            ctx.lineWidth = 2;
+            for (let i = 0; i <= 100; i++) {
+                const x = padding.left + (i / 100) * plotWidth;
+                const y = padding.top + plotHeight * (1 - muA(i));
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // Рисуем множество B (если нужно)
+            if (operation !== 'complement' && operation !== 'concentration') {
+                ctx.beginPath();
+                ctx.strokeStyle = '#27ae60';
+                ctx.lineWidth = 2;
+                for (let i = 0; i <= 100; i++) {
+                    const x = padding.left + (i / 100) * plotWidth;
+                    const y = padding.top + plotHeight * (1 - muB(i));
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+
+            // Рисуем результат с заливкой
+            ctx.beginPath();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.moveTo(padding.left, padding.top + plotHeight);
+            for (let i = 0; i <= 100; i++) {
+                const x = padding.left + (i / 100) * plotWidth;
+                const y = padding.top + plotHeight * (1 - muResult(i));
+                ctx.lineTo(x, y);
+            }
+            ctx.lineTo(padding.left + plotWidth, padding.top + plotHeight);
+            ctx.closePath();
+            ctx.globalAlpha = 0.3;
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.stroke();
+
+            // Легенда
+            const legendY = height - 15;
+            ctx.font = '12px Segoe UI';
+            ctx.textAlign = 'left';
+
+            ctx.strokeStyle = '#3498db';
+            ctx.beginPath();
+            ctx.moveTo(padding.left, legendY);
+            ctx.lineTo(padding.left + 30, legendY);
+            ctx.stroke();
+            ctx.fillStyle = '#2c3e50';
+            ctx.fillText('A', padding.left + 35, legendY + 4);
+
+            if (operation !== 'complement' && operation !== 'concentration') {
+                ctx.strokeStyle = '#27ae60';
+                ctx.beginPath();
+                ctx.moveTo(padding.left + 60, legendY);
+                ctx.lineTo(padding.left + 90, legendY);
+                ctx.stroke();
+                ctx.fillText('B', padding.left + 95, legendY + 4);
+            }
+
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(padding.left + 130, legendY);
+            ctx.lineTo(padding.left + 160, legendY);
+            ctx.stroke();
+            ctx.fillText('Результат', padding.left + 165, legendY + 4);
+        }
+
+        // ========== Лингвистическая переменная ==========
+        function initLinguisticVariable() {
+            const canvas = document.getElementById('lingVarCanvas');
+            if (!canvas) return;
+
+            updateLingVar(50);
+
+            document.getElementById('lingSlider').addEventListener('input', function() {
+                updateLingVar(parseInt(this.value));
+            });
+        }
+
+        function updateLingVar(value) {
+            document.getElementById('lingValue').textContent = value + '°C';
+
+            const canvas = document.getElementById('lingVarCanvas');
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const padding = { top: 40, right: 30, bottom: 50, left: 50 };
+            const plotWidth = width - padding.left - padding.right;
+            const plotHeight = height - padding.top - padding.bottom;
+
+            // Функции принадлежности
+            const muLow = (x) => x <= 20 ? 1 : (x <= 40 ? (40 - x) / 20 : 0);
+            const muMid = (x) => x <= 20 ? 0 : (x <= 50 ? (x - 20) / 30 : (x <= 80 ? (80 - x) / 30 : 0));
+            const muHigh = (x) => x <= 60 ? 0 : (x <= 80 ? (x - 60) / 20 : 1);
+
+            // Очистка
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, width, height);
+
+            // Заголовок
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 14px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.fillText('Лингвистическая переменная "Температура"', width / 2, 25);
+
+            // Сетка
+            ctx.strokeStyle = '#dee2e6';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const y = padding.top + plotHeight * (1 - i / 10);
+                ctx.beginPath();
+                ctx.moveTo(padding.left, y);
+                ctx.lineTo(padding.left + plotWidth, y);
+                ctx.stroke();
+            }
+
+            // Оси
+            ctx.strokeStyle = '#2c3e50';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padding.left, padding.top);
+            ctx.lineTo(padding.left, padding.top + plotHeight);
+            ctx.lineTo(padding.left + plotWidth, padding.top + plotHeight);
+            ctx.stroke();
+
+            // Подписи оси X
+            for (let i = 0; i <= 10; i++) {
+                const x = padding.left + (i / 10) * plotWidth;
+                ctx.fillStyle = '#6c757d';
+                ctx.font = '11px Segoe UI';
+                ctx.textAlign = 'center';
+                ctx.fillText((i * 10).toString(), x, padding.top + plotHeight + 20);
+            }
+
+            // Рисуем функции принадлежности
+            const sets = [
+                { mu: muLow, color: '#3498db', name: 'Низкая' },
+                { mu: muMid, color: '#27ae60', name: 'Средняя' },
+                { mu: muHigh, color: '#e74c3c', name: 'Высокая' }
+            ];
+
+            sets.forEach(set => {
+                ctx.beginPath();
+                ctx.strokeStyle = set.color;
+                ctx.lineWidth = 2;
+
+                for (let i = 0; i <= 100; i++) {
+                    const x = padding.left + (i / 100) * plotWidth;
+                    const y = padding.top + plotHeight * (1 - set.mu(i));
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                // Заливка
+                ctx.globalAlpha = 0.1;
+                ctx.lineTo(padding.left + plotWidth, padding.top + plotHeight);
+                ctx.lineTo(padding.left, padding.top + plotHeight);
+                ctx.closePath();
+                ctx.fillStyle = set.color;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            });
+
+            // Вертикальная линия текущего значения
+            const currentX = padding.left + (value / 100) * plotWidth;
+            ctx.beginPath();
+            ctx.strokeStyle = '#e74c3c';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.moveTo(currentX, padding.top);
+            ctx.lineTo(currentX, padding.top + plotHeight);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Точки пересечения и значения
+            let interpretation = `При температуре ${value}°C: `;
+            const results = [];
+
+            sets.forEach(set => {
+                const muVal = set.mu(value);
+                if (muVal > 0) {
+                    const y = padding.top + plotHeight * (1 - muVal);
+
+                    ctx.beginPath();
+                    ctx.arc(currentX, y, 6, 0, Math.PI * 2);
+                    ctx.fillStyle = set.color;
+                    ctx.fill();
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    results.push(`μ(${set.name}) = ${muVal.toFixed(2)}`);
+                }
+            });
+
+            interpretation += results.join(', ') || 'значение вне диапазона';
+            document.getElementById('lingInterpretation').innerHTML =
+                `<h4>Интерпретация значения</h4><p>${interpretation}</p>`;
+        }
+
+        // ========== Практический пример ==========
+        function updateFuzzyDemo() {
+            const conc = document.getElementById('acidConc').value;
+            const temp = document.getElementById('acidTemp').value;
+            document.getElementById('acidConcValue').textContent = conc + '%';
+            document.getElementById('acidTempValue').textContent = temp + '°C';
+        }
+
+        function solveFuzzyProblem() {
+            const conc = parseInt(document.getElementById('acidConc').value);
+            const temp = parseInt(document.getElementById('acidTemp').value);
+
+            // Функции принадлежности для концентрации
+            const concSmall = (x) => x <= 20 ? 1 : (x <= 50 ? (50 - x) / 30 : 0);
+            const concBig = (x) => x <= 50 ? 0 : (x <= 80 ? (x - 50) / 30 : 1);
+
+            // Функции принадлежности для температуры
+            const tempNotHigh = (x) => x <= 40 ? 1 : (x <= 60 ? (60 - x) / 20 : 0);
+            const tempHigh = (x) => x <= 40 ? 0 : (x <= 60 ? (x - 40) / 20 : 1);
+
+            // Вычисляем степени принадлежности
+            const muConcSmall = concSmall(conc);
+            const muConcBig = concBig(conc);
+            const muTempNotHigh = tempNotHigh(temp);
+            const muTempHigh = tempHigh(temp);
+
+            // Применяем правила (min для И)
+            const rule1 = Math.min(muConcSmall, muTempNotHigh); // Вариант 1
+            const rule2 = Math.min(muConcSmall, muTempHigh);    // Вариант 2
+            const rule3 = Math.min(muConcBig, muTempHigh);      // Вариант 3
+
+            // Формируем результат
+            let html = `
+                <div class="fuzzy-results">
+                    <h4>Степени принадлежности:</h4>
+                    <ul>
+                        <li>Концентрация МАЛА: μ = ${muConcSmall.toFixed(2)}</li>
+                        <li>Концентрация БОЛЬШАЯ: μ = ${muConcBig.toFixed(2)}</li>
+                        <li>Температура НЕ ВЫСОКАЯ: μ = ${muTempNotHigh.toFixed(2)}</li>
+                        <li>Температура ВЫСОКАЯ: μ = ${muTempHigh.toFixed(2)}</li>
+                    </ul>
+
+                    <h4>Активация правил:</h4>
+                    <div class="rule-activation">
+                        <div class="rule ${rule1 > 0 ? 'active' : ''}" style="--activation: ${rule1}">
+                            <span>Правило 1 → Вариант 1</span>
+                            <span class="activation-value">${rule1.toFixed(2)}</span>
+                        </div>
+                        <div class="rule ${rule2 > 0 ? 'active' : ''}" style="--activation: ${rule2}">
+                            <span>Правило 2 → Вариант 2</span>
+                            <span class="activation-value">${rule2.toFixed(2)}</span>
+                        </div>
+                        <div class="rule ${rule3 > 0 ? 'active' : ''}" style="--activation: ${rule3}">
+                            <span>Правило 3 → Вариант 3</span>
+                            <span class="activation-value">${rule3.toFixed(2)}</span>
+                        </div>
+                    </div>
+
+                    <h4>Рекомендация:</h4>
+            `;
+
+            const maxRule = Math.max(rule1, rule2, rule3);
+            if (maxRule === 0) {
+                html += '<p class="warning">Ни одно правило не активировано. Проверьте входные данные.</p>';
+            } else if (rule1 === maxRule) {
+                html += '<p class="success"><strong>Рекомендуется Вариант 1</strong> (степень уверенности: ' + rule1.toFixed(2) + ')</p>';
+            } else if (rule2 === maxRule) {
+                html += '<p class="success"><strong>Рекомендуется Вариант 2</strong> (степень уверенности: ' + rule2.toFixed(2) + ')</p>';
+            } else {
+                html += '<p class="success"><strong>Рекомендуется Вариант 3</strong> (степень уверенности: ' + rule3.toFixed(2) + ')</p>';
+            }
+
+            html += '</div>';
+
+            document.getElementById('fuzzyOutput').innerHTML = html;
+        }
+
+        // ========== Тест ==========
+        function initQuiz() {
+            const questions = [
+                {
+                    question: "Чему равна функция принадлежности в нечёткой логике?",
+                    options: ["0 или 1", "Любое целое число", "Число от 0 до 1", "Отрицательное число"],
+                    correct: 2,
+                    explanation: "В нечёткой логике μ(x) ∈ [0, 1], что позволяет представить частичную принадлежность."
+                },
+                {
+                    question: "Какая операция соответствует союзу ИЛИ в нечёткой логике?",
+                    options: ["min", "max", "1 - μ", "μ²"],
+                    correct: 1,
+                    explanation: "Объединение (ИЛИ) вычисляется как максимум: μ(A∪B) = max(μA, μB)"
+                },
+                {
+                    question: "Что делает операция концентрации (ОЧЕНЬ)?",
+                    options: ["Увеличивает нечёткость", "Уменьшает нечёткость", "Инвертирует множество", "Не меняет множество"],
+                    correct: 1,
+                    explanation: "CON(A) = μ² сужает функцию принадлежности, делая понятие более строгим."
+                },
+                {
+                    question: "Что такое носитель нечёткого множества?",
+                    options: ["Элементы с μ = 1", "Элементы с μ > 0", "Элементы с μ = 0", "Все элементы универсума"],
+                    correct: 1,
+                    explanation: "Носитель — это множество элементов, для которых функция принадлежности строго больше нуля."
+                }
+            ];
+
+            const container = document.getElementById('quizContainer');
+            if (!container) return;
+
+            window.quiz = new Quiz('quizContainer', questions);
+        }
+    </script>
+
+    <style>
+        .fuzzy-results ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .fuzzy-results li {
+            padding: 0.5rem;
+            background: var(--light-bg);
+            margin-bottom: 0.25rem;
+            border-radius: 4px;
+        }
+
+        .rule-activation {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .rule {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: var(--light-bg);
+            border-radius: var(--border-radius);
+            border-left: 4px solid #ccc;
+            transition: var(--transition);
+        }
+
+        .rule.active {
+            border-left-color: var(--success-color);
+            background: rgba(39, 174, 96, 0.1);
+        }
+
+        .activation-value {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .success {
+            color: var(--success-color);
+            background: rgba(39, 174, 96, 0.1);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+        }
+    </style>
+</body>
+</html>

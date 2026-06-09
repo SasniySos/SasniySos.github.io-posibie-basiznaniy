@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Глава 2: Представление знаний | Базы знаний</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1>Глава 2</h1>
+            <p class="subtitle">Представление знаний в экспертных системах</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="chapter1.html">Введение в ЭС</a></li>
+                <li><a href="chapter2.html" class="active">Представление знаний</a></li>
+                <li><a href="chapter3.html">Нечёткие множества</a></li>
+                <li><a href="chapter4.html">Принятие решений</a></li>
+                <li><a href="chapter5.html">Нейронные сети</a></li>
+                <li><a href="glossary.html">Глоссарий</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+            <section>
+                <h2>Методы представления знаний</h2>
+                <p>Наиболее общими методами представления знаний в ЭС являются:</p>
+                <ul>
+                    <li>Правила (продукции)</li>
+                    <li>Фреймы</li>
+                    <li>Семантические сети</li>
+                    <li>Нейронные сети</li>
+                </ul>
+            </section>
+
+            <!-- Правила -->
+            <section>
+                <h2>2.1 Представление знаний в виде правил</h2>
+
+                <p>Правила обеспечивают формальный способ представления рекомендаций,
+                знаний или стратегий. Они имеют формат <strong>ЕСЛИ...ТО...</strong></p>
+
+                <div class="code-block">
+<span class="comment">// Пример базы знаний на правилах</span>
+
+<span class="keyword">Факты:</span>
+1. Кислота = агрессивная жидкость
+2. Азотная кислота = кислота
+3. Сернистая кислота = кислота
+
+<span class="keyword">Правила:</span>
+1. <span class="keyword">ЕСЛИ</span> среда = кислота <span class="keyword">И</span> концентрация > 70%
+   <span class="keyword">ТО</span> среда = концентрированная кислота
+
+2. <span class="keyword">ЕСЛИ</span> среда = концентрированная кислота
+   <span class="keyword">ТО</span> материал ванны = хромоникелевая сталь
+
+3. <span class="keyword">ЕСЛИ</span> среда = агрессивная жидкость
+   <span class="keyword">ТО</span> футеровка = есть
+                </div>
+
+                <h3>Преимущества правил:</h3>
+                <ul>
+                    <li><strong>Модульность</strong> — правила независимы друг от друга</li>
+                    <li><strong>Единообразие структуры</strong> — все правила имеют одинаковый формат</li>
+                    <li><strong>Естественность</strong> — похоже на рассуждения эксперта</li>
+                    <li><strong>Гибкость</strong> — легко добавлять и изменять правила</li>
+                </ul>
+
+                <h3>Недостатки:</h3>
+                <ul>
+                    <li>Процесс вывода менее эффективен</li>
+                    <li>Трудно управлять большим количеством правил</li>
+                    <li>Сложно представить иерархию понятий</li>
+                </ul>
+            </section>
+
+            <!-- Фреймы -->
+            <section>
+                <h2>2.2 Представление знаний с использованием фреймов</h2>
+
+                <p><strong>Фрейм</strong> — структура для описания стереотипной ситуации,
+                состоящая из характеристик (слотов) и их значений (заполнителей).</p>
+
+                <div class="diagram">
+                    <h4>Структура фрейма</h4>
+                    <table class="styled-table" style="max-width: 500px; margin: 1rem auto;">
+                        <tr><th colspan="2">ФРЕЙМ: Нить</th></tr>
+                        <tr><td><strong>Слот</strong></td><td><strong>Значение</strong></td></tr>
+                        <tr><td>Тип</td><td>синтетическая</td></tr>
+                        <tr><td>Горит</td><td>да</td></tr>
+                        <tr><td>Продукт сгорания</td><td>твёрдый шарик</td></tr>
+                        <tr><td>Скорость горения</td><td>(наследуется)</td></tr>
+                    </table>
+                </div>
+
+                <h3>Виды процедур в слотах:</h3>
+                <div class="comparison-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="comparison-item">
+                        <h4>Если-добавлено</h4>
+                        <p>Выполняется при помещении новой информации в слот</p>
+                    </div>
+                    <div class="comparison-item">
+                        <h4>Если-удалено</h4>
+                        <p>Выполняется при удалении информации из слота</p>
+                    </div>
+                    <div class="comparison-item highlight">
+                        <h4>Если-нужно</h4>
+                        <p>Выполняется при запросе информации из пустого слота</p>
+                    </div>
+                </div>
+
+                <div class="note">
+                    <strong>Наследование:</strong> Фреймы обладают способностью наследовать
+                    значения характеристик от родительских фреймов, находящихся на более высоком уровне иерархии.
+                </div>
+            </section>
+
+            <!-- Семантические сети -->
+            <section>
+                <h2>2.3 Представление знаний с использованием семантических сетей</h2>
+
+                <p><strong>Семантическая сеть</strong> — это граф, состоящий из:</p>
+                <ul>
+                    <li><strong>Узлов</strong> — соответствуют объектам, понятиям и событиям</li>
+                    <li><strong>Дуг</strong> — связывают узлы и описывают отношения между ними</li>
+                </ul>
+
+                <h3>Типы отношений:</h3>
+                <table class="styled-table">
+                    <tr>
+                        <th>Отношение</th>
+                        <th>Описание</th>
+                        <th>Пример</th>
+                    </tr>
+                    <tr>
+                        <td><strong>является</strong></td>
+                        <td>Объект входит в класс</td>
+                        <td>Кислота → является → Агрессивная жидкость</td>
+                    </tr>
+                    <tr>
+                        <td><strong>имеет</strong></td>
+                        <td>Задаёт свойства объектов</td>
+                        <td>Ванна → имеет → Футеровка</td>
+                    </tr>
+                    <tr>
+                        <td><strong>является следствием</strong></td>
+                        <td>Причинно-следственные связи</td>
+                        <td>Нагрев → является следствием → Химическая реакция</td>
+                    </tr>
+                </table>
+
+                <div class="warning">
+                    <strong>Недостаток:</strong> Сложность обработки исключений —
+                    если объект не подчиняется общему правилу класса, это трудно представить.
+                </div>
+            </section>
+
+            <!-- Интерактивное сравнение -->
+            <section>
+                <h2>Сравнение методов</h2>
+
+                <table class="styled-table">
+                    <tr>
+                        <th>Критерий</th>
+                        <th>Правила</th>
+                        <th>Фреймы</th>
+                        <th>Сем. сети</th>
+                    </tr>
+                    <tr>
+                        <td>Модульность</td>
+                        <td>Высокая</td>
+                        <td>Средняя</td>
+                        <td>Низкая</td>
+                    </tr>
+                    <tr>
+                        <td>Иерархия</td>
+                        <td>Сложно</td>
+                        <td>Хорошо</td>
+                        <td>Хорошо</td>
+                    </tr>
+                    <tr>
+                        <td>Наследование</td>
+                        <td>Нет</td>
+                        <td>Да</td>
+                        <td>Да</td>
+                    </tr>
+                    <tr>
+                        <td>Простота</td>
+                        <td>Высокая</td>
+                        <td>Средняя</td>
+                        <td>Низкая</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Навигация -->
+            <section class="chapter-navigation">
+                <a href="chapter1.html" class="btn-primary" style="background: var(--text-light);">← Глава 1</a>
+                <a href="chapter3.html" class="btn-primary">Глава 3: Нечёткие множества →</a>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>© 2024 ТГТУ. Учебное пособие по дисциплине "Базы знаний"</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

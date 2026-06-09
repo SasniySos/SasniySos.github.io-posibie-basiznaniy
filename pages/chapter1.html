@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Глава 1: Общие сведения об ЭС | Базы знаний</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1>Глава 1</h1>
+            <p class="subtitle">Общие сведения об экспертных системах</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="chapter1.html" class="active">Введение в ЭС</a></li>
+                <li><a href="chapter2.html">Представление знаний</a></li>
+                <li><a href="chapter3.html">Нечёткие множества</a></li>
+                <li><a href="chapter4.html">Принятие решений</a></li>
+                <li><a href="chapter5.html">Нейронные сети</a></li>
+                <li><a href="glossary.html">Глоссарий</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Введение -->
+            <section>
+                <h2>Введение</h2>
+                <p><strong>Система искусственного интеллекта (ИИ)</strong> — это программная система,
+                имитирующая на компьютере мышление человека.</p>
+
+                <div class="note">
+                    <strong>Экспертная система (ЭС)</strong> — это система ИИ, созданная для решения задач
+                    в конкретной предметной области. Источником знаний для наполнения ЭС служат
+                    литература, отчёты по НИР и знания экспертов.
+                </div>
+            </section>
+
+            <!-- Составляющие мышления -->
+            <section>
+                <h2>1.1 Основные составляющие процесса мышления</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">Цели</div>
+                        <div class="accordion-content">
+                            <p><strong>Цель</strong> — это конечный результат, на который направлены
+                            мыслительные процессы человека.</p>
+                            <p>Каждый шаг на пути к главной цели имеет свою локальную цель.
+                            Мозг всегда сосредоточен на цели, независимо от сложности задачи.</p>
+                            <div class="important">
+                                При проектировании экспертной системы всегда следует помнить о цели,
+                                для достижения которой она предназначена.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">Факты и правила</div>
+                        <div class="accordion-content">
+                            <p>Интеллект можно представить как совокупность <strong>фактов</strong>
+                            и <strong>правил</strong> их использования.</p>
+
+                            <div class="code-block">
+<span class="comment">// Пример факта:</span>
+<span class="keyword">Факт1:</span> Температура кипения воды = 100°C
+
+<span class="comment">// Примеры правил:</span>
+<span class="keyword">Правило1:</span> <span class="keyword">ЕСЛИ</span> температура процесса < 100°C
+         <span class="keyword">ТО</span> для нагрева можно использовать воду
+
+<span class="keyword">Правило2:</span> <span class="keyword">ЕСЛИ</span> температура процесса > 100°C
+         <span class="keyword">ТО</span> для нагрева используют электронагреватель
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">Упрощение</div>
+                        <div class="accordion-content">
+                            <p><strong>Упрощение</strong> — механизм, блокирующий факты и правила,
+                            не имеющие прямого отношения к решаемой задаче.</p>
+
+                            <div class="diagram">
+                                <div class="diagram-box">Все факты и правила</div>
+                                <div class="diagram-arrow">→</div>
+                                <div class="diagram-box" style="background: var(--success-color);">Механизм упрощения</div>
+                                <div class="diagram-arrow">→</div>
+                                <div class="diagram-box">Релевантные факты</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">Механизм вывода</div>
+                        <div class="accordion-content">
+                            <p><strong>Механизм вывода</strong> — часть интеллекта, которая помогает
+                            извлекать новые факты из имеющихся.</p>
+
+                            <div class="code-block">
+<span class="keyword">Факт1:</span> Мария и Пётр — родители Вани
+<span class="keyword">Факт2:</span> Мария и Пётр — родители Тани
+
+<span class="keyword">Правило:</span> <span class="keyword">ЕСЛИ</span> у мальчика и девочки одни родители
+         <span class="keyword">ТО</span> дети — брат и сестра
+
+<span class="comment">// Новый факт (вывод):</span>
+<span class="string">Ваня и Таня — брат и сестра</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Структура ЭС -->
+            <section>
+                <h2>1.2 Структура и состав экспертной системы</h2>
+
+                <p>Типовая ЭС включает следующие основные компоненты:</p>
+
+                <div class="diagram" style="padding: 2rem;">
+                    <svg width="100%" height="300" viewBox="0 0 600 300">
+                        <!-- База знаний -->
+                        <rect x="250" y="20" width="120" height="60" rx="10" fill="#3498db"/>
+                        <text x="310" y="55" text-anchor="middle" fill="white" font-weight="bold">База знаний</text>
+
+                        <!-- Механизм вывода -->
+                        <rect x="250" y="120" width="120" height="60" rx="10" fill="#e74c3c"/>
+                        <text x="310" y="155" text-anchor="middle" fill="white" font-weight="bold">Механизм</text>
+                        <text x="310" y="170" text-anchor="middle" fill="white" font-weight="bold">вывода</text>
+
+                        <!-- Модуль извлечения -->
+                        <rect x="50" y="120" width="120" height="60" rx="10" fill="#27ae60"/>
+                        <text x="110" y="150" text-anchor="middle" fill="white" font-weight="bold">Модуль</text>
+                        <text x="110" y="165" text-anchor="middle" fill="white" font-weight="bold">извлечения</text>
+
+                        <!-- Система объяснений -->
+                        <rect x="450" y="120" width="120" height="60" rx="10" fill="#f39c12"/>
+                        <text x="510" y="150" text-anchor="middle" fill="white" font-weight="bold">Система</text>
+                        <text x="510" y="165" text-anchor="middle" fill="white" font-weight="bold">объяснений</text>
+
+                        <!-- Пользователь -->
+                        <rect x="250" y="220" width="120" height="60" rx="10" fill="#9b59b6"/>
+                        <text x="310" y="255" text-anchor="middle" fill="white" font-weight="bold">Пользователь</text>
+
+                        <!-- Стрелки -->
+                        <line x1="310" y1="80" x2="310" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        <line x1="170" y1="150" x2="250" y2="150" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        <line x1="370" y1="150" x2="450" y2="150" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        <line x1="310" y1="180" x2="310" y2="220" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#2c3e50"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+
+                <div class="chapters-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="chapter-card" style="cursor: default;">
+                        <h3>База знаний</h3>
+                        <p>Содержит факты и правила. Факты — краткосрочная информация,
+                        правила — долговременная информация о том, как порождать новые факты.</p>
+                    </div>
+                    <div class="chapter-card" style="cursor: default;">
+                        <h3>Механизм вывода</h3>
+                        <p>Выполняет сопоставление, выбор и действие. Реализует прямую
+                        и обратную цепочки рассуждений.</p>
+                    </div>
+                    <div class="chapter-card" style="cursor: default;">
+                        <h3>Модуль извлечения</h3>
+                        <p>Предоставление экспертных знаний и их структурирование
+                        в виде, пригодном для компьютерной системы.</p>
+                    </div>
+                    <div class="chapter-card" style="cursor: default;">
+                        <h3>Система объяснений</h3>
+                        <p>Показывает пользователю весь процесс рассуждений,
+                        в результате которого было найдено решение.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Цепочки рассуждений -->
+            <section>
+                <h2>1.3 Стратегии логического вывода</h2>
+
+                <div class="comparison-grid">
+                    <div class="comparison-item">
+                        <h4>Прямая цепочка</h4>
+                        <p>Сопоставление исходных данных с правилами и фактами БЗ с получением результата.</p>
+                        <div class="diagram">
+                            <span class="diagram-box">Факты</span>
+                            <span class="diagram-arrow">→</span>
+                            <span class="diagram-box">Правила</span>
+                            <span class="diagram-arrow">→</span>
+                            <span class="diagram-box">Вывод</span>
+                        </div>
+                    </div>
+                    <div class="comparison-item highlight">
+                        <h4>Обратная цепочка</h4>
+                        <p>Выдвигается гипотеза и путём анализа БЗ ищется её подтверждение.</p>
+                        <div class="diagram">
+                            <span class="diagram-box">Гипотеза</span>
+                            <span class="diagram-arrow">→</span>
+                            <span class="diagram-box">Проверка</span>
+                            <span class="diagram-arrow">→</span>
+                            <span class="diagram-box">Факты</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="note">
+                    <strong>Важно:</strong> Наиболее ценными являются ЭС, которые реализуют
+                    и прямую, и обратную цепочку рассуждений.
+                </div>
+            </section>
+
+            <!-- Тест -->
+            <section>
+                <h2>Проверьте свои знания</h2>
+                <div id="quizContainer" class="quiz-container"></div>
+            </section>
+
+            <!-- Навигация по главам -->
+            <section class="chapter-navigation">
+                <a href="../index.html" class="btn-primary" style="background: var(--text-light);">← На главную</a>
+                <a href="chapter2.html" class="btn-primary">Глава 2: Представление знаний →</a>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>© 2024 ТГТУ. Учебное пособие по дисциплине "Базы знаний"</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/quiz.js"></script>
+</body>
+</html>

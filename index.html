@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Базы знаний - Мультимедийное пособие</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1>Базы знаний</h1>
+            <p class="subtitle">Принятие решений в системах, основанных на знаниях</p>
+            <p class="university">Тамбовский государственный технический университет</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#" class="active">Главная</a></li>
+                <li><a href="pages/chapter1.html">Введение в ЭС</a></li>
+                <li><a href="pages/chapter2.html">Представление знаний</a></li>
+                <li><a href="pages/chapter3.html">Нечёткие множества</a></li>
+                <li><a href="pages/chapter4.html">Принятие решений</a></li>
+                <li><a href="pages/chapter5.html">Нейронные сети</a></li>
+                <li><a href="pages/glossary.html">Глоссарий</a></li>
+                <li><a href="pages/interactive.html">🎮 Практика</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="intro-section">
+                <h2>О курсе</h2>
+                <div class="intro-text">
+                    <p><strong>Экспертная система (ЭС)</strong> — это программная система искусственного интеллекта,
+                    созданная для решения задач в конкретной предметной области, имитирующая мышление человека-эксперта.</p>
+
+                    <div class="key-difference">
+                        <h3>База знаний vs База данных</h3>
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <h4>База данных</h4>
+                                <ul>
+                                    <li>Хранит факты пассивно</li>
+                                    <li>Данные либо есть, либо нет</li>
+                                    <li>Простой поиск информации</li>
+                                </ul>
+                            </div>
+                            <div class="comparison-item highlight">
+                                <h4>База знаний</h4>
+                                <ul>
+                                    <li>Активно пытается пополнить информацию</li>
+                                    <li>Содержит правила вывода</li>
+                                    <li>Может генерировать новые факты</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapters-section">
+                <h2>Содержание курса</h2>
+                <div class="chapters-grid">
+                    <a href="pages/chapter1.html" class="chapter-card">
+                        <div class="chapter-number">1</div>
+                        <h3>Общие сведения об экспертных системах</h3>
+                        <p>Структура ЭС, механизм вывода, база знаний</p>
+                        <span class="chapter-link">Изучить →</span>
+                    </a>
+
+                    <a href="pages/chapter2.html" class="chapter-card">
+                        <div class="chapter-number">2</div>
+                        <h3>Представление знаний</h3>
+                        <p>Правила, фреймы, семантические сети</p>
+                        <span class="chapter-link">Изучить →</span>
+                    </a>
+
+                    <a href="pages/chapter3.html" class="chapter-card">
+                        <div class="chapter-number">3</div>
+                        <h3>Нечёткие множества</h3>
+                        <p>Нечёткая логика и лингвистические переменные</p>
+                        <span class="chapter-link">Изучить →</span>
+                    </a>
+
+                    <a href="pages/chapter4.html" class="chapter-card">
+                        <div class="chapter-number">4</div>
+                        <h3>Принятие решений</h3>
+                        <p>Прямая и обратная цепочки рассуждений</p>
+                        <span class="chapter-link">Изучить →</span>
+                    </a>
+
+                    <a href="pages/chapter5.html" class="chapter-card">
+                        <div class="chapter-number">5</div>
+                        <h3>Нейронные сети</h3>
+                        <p>Обучение и применение нейросетей</p>
+                        <span class="chapter-link">Изучить →</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="interactive-demo">
+                <h2>Интерактивная демонстрация</h2>
+                <div class="demo-container">
+                    <div class="demo-panel">
+                        <h3>Простая экспертная система</h3>
+                        <p>Введите факты и посмотрите, как работает механизм вывода:</p>
+
+                        <div class="fact-input">
+                            <label>Среда:</label>
+                            <select id="environment">
+                                <option value="">Выберите...</option>
+                                <option value="acid">Кислота</option>
+                                <option value="alkali">Щёлочь</option>
+                                <option value="neutral">Нейтральная</option>
+                            </select>
+                        </div>
+
+                        <div class="fact-input">
+                            <label>Концентрация:</label>
+                            <select id="concentration">
+                                <option value="">Выберите...</option>
+                                <option value="high">Более 70%</option>
+                                <option value="low">Менее 70%</option>
+                            </select>
+                        </div>
+
+                        <div class="fact-input">
+                            <label>Температура:</label>
+                            <select id="temperature">
+                                <option value="">Выберите...</option>
+                                <option value="high">Более 100°C</option>
+                                <option value="low">Менее 100°C</option>
+                            </select>
+                        </div>
+
+                        <button id="runInference" class="btn-primary">Запустить вывод</button>
+                    </div>
+
+                    <div class="result-panel">
+                        <h3>Результат вывода</h3>
+                        <div id="inferenceResult" class="result-content">
+                            <p class="placeholder">Введите факты и нажмите "Запустить вывод"</p>
+                        </div>
+
+                        <div id="inferenceChain" class="chain-content">
+                            <h4>Цепочка рассуждений:</h4>
+                            <ol id="chainList"></ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>© 2024 ТГТУ. Учебное пособие по дисциплине "Базы знаний"</p>
+            <p>Автор: Д.А. Стяблин</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

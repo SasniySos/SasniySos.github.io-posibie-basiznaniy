@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивные визуализации | Базы знаний</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1>Интерактивные визуализации</h1>
+            <p class="subtitle">Наглядное представление концепций баз знаний</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="chapter1.html">Введение в ЭС</a></li>
+                <li><a href="chapter2.html">Представление знаний</a></li>
+                <li><a href="chapter3.html">Нечёткие множества</a></li>
+                <li><a href="chapter4.html">Принятие решений</a></li>
+                <li><a href="chapter5.html">Нейронные сети</a></li>
+                <li><a href="glossary.html">Глоссарий</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+            <!-- 1. Цепочка вывода -->
+            <section class="animate-fade-in-up">
+                <h2>🔗 Визуализация цепочки логического вывода</h2>
+                <p>Наблюдайте, как экспертная система применяет правила для получения выводов.</p>
+
+                <div class="canvas-container">
+                    <canvas id="inferenceCanvas" width="700" height="300"></canvas>
+                    <div class="canvas-controls">
+                        <button class="btn-start" onclick="startInference()">
+                            ▶️ Запустить
+                        </button>
+                        <button class="btn-step" onclick="stepInference()">
+                            ⏭️ Шаг
+                        </button>
+                        <button class="btn-reset" onclick="resetInference()">
+                            🔄 Сброс
+                        </button>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <h4><span class="icon">💡</span> Как это работает</h4>
+                    <p>Система последовательно проверяет условия правил (слева),
+                    применяет подходящие правила (центр) и формирует выводы (справа).
+                    Зелёный цвет означает успешное срабатывание.</p>
+                </div>
+            </section>
+
+            <!-- 2. Нечёткие множества -->
+            <section class="animate-fade-in-up" style="animation-delay: 0.1s">
+                <h2>📊 Визуализация нечётких множеств</h2>
+                <p>Исследуйте функции принадлежности лингвистической переменной "Температура".</p>
+
+                <div class="canvas-container">
+                    <canvas id="fuzzyCanvas" width="700" height="350"></canvas>
+
+                    <div class="value-slider-container">
+                        <label>
+                            Выберите значение температуры:
+                            <span id="fuzzyValueDisplay" class="slider-value">50°C</span>
+                        </label>
+                        <input type="range" id="fuzzySlider" class="value-slider"
+                               min="0" max="100" value="50"
+                               oninput="updateFuzzyValue(this.value)">
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <h4><span class="icon">🌡️</span> Интерпретация</h4>
+                    <p id="fuzzyInterpretation">
+                        При температуре 50°C: значение относится к категории "Средняя" со степенью 1.0
+                    </p>
+                </div>
+            </section>
+
+            <!-- 3. Нейронная сеть -->
+            <section class="animate-fade-in-up" style="animation-delay: 0.2s">
+                <h2>🧠 Визуализация нейронной сети</h2>
+                <p>Наблюдайте за прохождением сигнала через слои нейронной сети.</p>
+
+                <div class="canvas-container">
+                    <canvas id="neuralCanvas" width="700" height="350"></canvas>
+
+                    <div class="canvas-controls">
+                        <div style="flex: 1;">
+                            <label>Входы:</label>
+                            <input type="number" id="input1" value="0.5" min="0" max="1" step="0.1" style="width: 60px;">
+                            <input type="number" id="input2" value="0.8" min="0" max="1" step="0.1" style="width: 60px;">
+                            <input type="number" id="input3" value="0.3" min="0" max="1" step="0.1" style="width: 60px;">
+                        </div>
+                        <button class="btn-start" onclick="runNeuralNetwork()">
+                            ▶️ Прямой проход
+                        </button>
+                        <button class="btn-reset" onclick="resetNeuralNetwork()">
+                            🔄 Сброс
+                        </button>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <h4><span class="icon">⚡</span> Как это работает</h4>
+                    <p>Входные сигналы проходят через скрытый слой, где умножаются на веса и
+                    преобразуются функцией активации (сигмоида). Результат передаётся на выходной слой.</p>
+                </div>
+            </section>
+
+            <!-- 4. Семантическая сеть -->
+            <!-- 4. Семантическая сеть -->
+<section class="animate-fade-in-up" style="animation-delay: 0.3s">
+    <h2>🕸️ Интерактивная семантическая сеть</h2>
+
+    <div class="info-panel" style="margin-bottom: 1rem;">
+        <h4><span class="icon">🖱️</span> Управление</h4>
+        <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+            <li><strong>Перетаскивание:</strong> зажмите левую кнопку мыши на узле</li>
+            <li><strong>Создание связи:</strong> Shift + клик на узле → перетащите к другому узлу</li>
+            <li><strong>Добавить узел:</strong> двойной клик на пустом месте</li>
+            <li><strong>Редактировать узел:</strong> двойной клик на узле</li>
+            <li><strong>Удалить узел:</strong> правый клик на узле</li>
+            <li><strong>Подсветить связи:</strong> клик на узле</li>
+        </ul>
+    </div>
+
+    <div class="canvas-container">
+        <canvas id="semanticCanvas" width="700" height="450"></canvas>
+    </div>
+
+    <div class="canvas-controls">
+        <button class="btn-start" onclick="loadSemanticExample()">
+            📚 Загрузить пример
+        </button>
+        <button class="btn-reset" onclick="clearSemanticNetwork()">
+            🗑️ Очистить
+        </button>
+    </div>
+
+    <div class="legend" style="margin-top: 1rem; display: flex; gap: 2rem; justify-content: center;">
+        <span><span style="color: #3498db;">●</span> Концепт</span>
+        <span><span style="color: #27ae60;">●</span> Свойство</span>
+        <span><span style="color: #9b59b6;">●</span> Экземпляр</span>
+    </div>
+</section>
+
+            <!-- 5. Фреймы -->
+            <section class="animate-fade-in-up" style="animation-delay: 0.4s">
+                <h2>📦 Визуализация фреймов</h2>
+                <p>Интерактивное представление иерархии фреймов с наследованием слотов.</p>
+
+                <div id="framesContainer"></div>
+
+                <div class="canvas-controls" style="margin-top: 1rem;">
+                    <button class="btn-step" onclick="loadFrameExample()">
+                        📚 Загрузить пример
+                    </button>
+                </div>
+            </section>
+
+            <!-- 6. Сравнение подходов -->
+            <section class="animate-fade-in-up" style="animation-delay: 0.5s">
+                <h2>⚖️ Интерактивное сравнение методов</h2>
+
+                <div class="comparison-interactive">
+                    <div class="comparison-tabs">
+                        <button class="tab-btn active" onclick="showTab('rules')">Правила</button>
+                        <button class="tab-btn" onclick="showTab('frames')">Фреймы</button>
+                        <button class="tab-btn" onclick="showTab('semantic')">Сем. сети</button>
+                        <button class="tab-btn" onclick="showTab('neural')">Нейросети</button>
+                    </div>
+
+                    <div id="tab-rules" class="tab-content active">
+                        <h3>Продукционные правила</h3>
+                        <div class="code-block">
+ЕСЛИ температура > 100°C И давление > 10 атм
+ТО режим = критический
+
+ЕСЛИ режим = критический
+ТО действие = аварийное_отключение
+                        </div>
+                        <p><strong>Применение:</strong> Диагностика, управление, экспертные консультации</p>
+                        <div class="pros-cons">
+                            <div class="pros">✅ Простота понимания<br>✅ Модульность<br>✅ Легко модифицировать</div>
+                            <div class="cons">❌ Сложность управления<br>❌ Нет иерархии</div>
+                        </div>
+                    </div>
+
+                    <div id="tab-frames" class="tab-content">
+                        <h3>Фреймы</h3>
+                        <div class="mini-frame">
+                            <div class="mini-frame-header">РЕАКТОР</div>
+                            <div class="mini-frame-slot">тип: химический</div>
+                            <div class="mini-frame-slot">температура: [вычисляется]</div>
+                            <div class="mini-frame-slot">материал: ↓ наследуется</div>
+                        </div>
+                        <p><strong>Применение:</strong> Проектирование, классификация объектов</p>
+                        <div class="pros-cons">
+                            <div class="pros">✅ Наследование<br>✅ Структурированность<br>✅ Процедуры в слотах</div>
+                            <div class="cons">❌ Сложнее правил<br>❌ Жёсткая структура</div>
+                        </div>
+                    </div>
+
+                    <div id="tab-semantic" class="tab-content">
+                        <h3>Семантические сети</h3>
+                        <div class="mini-network">
+                            <span class="mini-node">Кислота</span>
+                            <span class="mini-edge">является→</span>
+                            <span class="mini-node">Агрессивная среда</span>
+                        </div>
+                        <p><strong>Применение:</strong> Представление онтологий, NLP</p>
+                        <div class="pros-cons">
+                            <div class="pros">✅ Наглядность<br>✅ Гибкие связи<br>✅ Естественность</div>
+                            <div class="cons">❌ Сложность исключений<br>❌ Масштабируемость</div>
+                        </div>
+                    </div>
+
+                    <div id="tab-neural" class="tab-content">
+                        <h3>Нейронные сети</h3>
+                        <div class="mini-neural">
+                            <div class="layer">○ ○ ○</div>
+                            <div class="arrows">→→→</div>
+                            <div class="layer">○ ○ ○ ○</div>
+                            <div class="arrows">→→→</div>
+                            <div class="layer">○ ○</div>
+                        </div>
+                        <p><strong>Применение:</strong> Распознавание образов, прогнозирование</p>
+                        <div class="pros-cons">
+                            <div class="pros">✅ Обучаемость<br>✅ Работа с шумом<br>✅ Обобщение</div>
+                            <div class="cons">❌ "Чёрный ящик"<br>❌ Нужны данные</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>© 2024 ТГТУ. Учебное пособие по дисциплине "Базы знаний"</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/animations.js"></script>
+    <script>
+        // Инициализация визуализаций
+        let inferenceAnim, fuzzyViz, neuralAnim, semanticViz, frameViz;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initInferenceAnimation();
+            initFuzzyVisualization();
+            initNeuralNetwork();
+            initSemanticNetwork();
+            initFrameVisualization();
+        });
+
+        // ========== Цепочка вывода ==========
+        function initInferenceAnimation() {
+            inferenceAnim = new InferenceChainAnimation('inferenceCanvas');
+            inferenceAnim.init([
+                { condition: 'Среда = кислота', result: 'Агрессивная среда' },
+                { condition: 'Концентрация > 70%', result: 'Концентр. кислота' },
+                { condition: 'Агрессивная среда', result: 'Нужна футеровка' }
+            ]);
+        }
+
+        function startInference() {
+            if (inferenceAnim) inferenceAnim.run();
+        }
+
+        function stepInference() {
+            if (inferenceAnim) inferenceAnim.runStep();
+        }
+
+        function resetInference() {
+            if (inferenceAnim) inferenceAnim.reset();
+        }
+
+        // ========== Нечёткие множества ==========
+        function initFuzzyVisualization() {
+            fuzzyViz = new FuzzySetVisualization('fuzzyCanvas');
+
+            // Добавление нечётких множеств для температуры
+            fuzzyViz.addSet('Низкая', '#3498db',
+                FuzzySetVisualization.trapezoidal(0, 0, 20, 40));
+            fuzzyViz.addSet('Средняя', '#27ae60',
+                FuzzySetVisualization.triangular(20, 50, 80));
+            fuzzyViz.addSet('Высокая', '#e74c3c',
+                FuzzySetVisualization.trapezoidal(60, 80, 100, 100));
+
+            fuzzyViz.setValue(50);
+            fuzzyViz.draw(0, 100);
+        }
+
+        function updateFuzzyValue(value) {
+            document.getElementById('fuzzyValueDisplay').textContent = value + '°C';
+            fuzzyViz.setValue(parseInt(value));
+
+            // Интерпретация
+            const low = FuzzySetVisualization.trapezoidal(0, 0, 20, 40)(value);
+            const mid = FuzzySetVisualization.triangular(20, 50, 80)(value);
+            const high = FuzzySetVisualization.trapezoidal(60, 80, 100, 100)(value);
+
+            let interpretation = `При температуре ${value}°C: `;
+            const categories = [];
+            if (low > 0) categories.push(`"Низкая" (${low.toFixed(2)})`);
+            if (mid > 0) categories.push(`"Средняя" (${mid.toFixed(2)})`);
+            if (high > 0) categories.push(`"Высокая" (${high.toFixed(2)})`);
+
+            interpretation += categories.join(', ') || 'не определено';
+            document.getElementById('fuzzyInterpretation').textContent = interpretation;
+        }
+
+        // ========== Нейронная сеть ==========
+        function initNeuralNetwork() {
+            neuralAnim = new NeuralNetworkAnimation('neuralCanvas');
+            neuralAnim.init([3, 4, 2]); // 3 входа, 4 скрытых, 2 выхода
+        }
+
+        function runNeuralNetwork() {
+            const inputs = [
+                parseFloat(document.getElementById('input1').value),
+                parseFloat(document.getElementById('input2').value),
+                parseFloat(document.getElementById('input3').value)
+            ];
+            if (neuralAnim) neuralAnim.forward(inputs);
+        }
+
+        function resetNeuralNetwork() {
+            if (neuralAnim) neuralAnim.reset();
+        }
+
+        // ========== Семантическая сеть ==========
+        function initSemanticNetwork() {
+            semanticViz = new SemanticNetworkVisualization('semanticCanvas');
+        }
+
+        function loadSemanticExample() {
+    if (semanticViz) {
+        semanticViz.loadExample();
+    }
+}
+
+function clearSemanticNetwork() {
+    if (semanticViz) {
+        semanticViz.clear();
+    }
+}
+
+        function addSemanticExample() {
+            semanticViz.addNode('chem', 'Химическое оборудование', 350, 80, 'concept');
+            semanticViz.addNode('reactor', 'Реактор', 200, 180, 'concept');
+            semanticViz.addNode('tank', 'Ёмкость', 500, 180, 'concept');
+            semanticViz.addNode('mat', 'Материал', 350, 280, 'property');
+            semanticViz.addNode('steel', 'Нерж. сталь', 200, 350, 'instance');
+
+            semanticViz.addEdge('reactor', 'chem', 'является');
+            semanticViz.addEdge('tank', 'chem', 'является');
+            semanticViz.addEdge('reactor', 'mat', 'имеет');
+            semanticViz.addEdge('mat', 'steel', 'значение');
+        }
+
+        function clearSemanticNetwork() {
+    if (semanticViz) {
+        semanticViz.clear();
+    }
+}
+
+        // ========== Фреймы ==========
+        function initFrameVisualization() {
+            frameViz = new FrameVisualization('framesContainer');
+        }
+
+        function loadFrameExample() {
+            frameViz.frames = [];
+
+            frameViz.addFrame({
+                name: 'Оборудование',
+                slots: [
+                    { name: 'Тип', value: null },
+                    { name: 'Материал', value: 'металл' },
+                    { name: 'Масса', value: null, procedure: 'если-нужно: вычислить()' }
+                ]
+            });
+
+            frameViz.addFrame({
+                name: 'Реактор',
+                parent: 'Оборудование',
+                slots: [
+                    { name: 'Тип', value: 'химический' },
+                    { name: 'Материал', value: 'нерж. сталь', inherited: false },
+                    { name: 'Объём', value: '100 л' },
+                    { name: 'Давление', value: '10 атм' }
+                ]
+            });
+
+            frameViz.addFrame({
+                name: 'Ёмкость',
+                parent: 'Оборудование',
+                slots: [
+                    { name: 'Тип', value: 'хранение' },
+                    { name: 'Материал', value: null, inherited: true },
+                    { name: 'Объём', value: '500 л' }
+                ]
+            });
+        }
+
+        // ========== Табы сравнения ==========
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+        }
+    </script>
+
+    <style>
+        /* Дополнительные стили для интерактивной страницы */
+        .comparison-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--secondary-color);
+            background: white;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 1.5rem;
+            background: var(--light-bg);
+            border-radius: var(--border-radius);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .pros, .cons {
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .pros {
+            background: rgba(39, 174, 96, 0.1);
+            border-left: 3px solid var(--success-color);
+        }
+
+        .cons {
+            background: rgba(231, 76, 60, 0.1);
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .mini-frame {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            max-width: 250px;
+            margin: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .mini-frame-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-weight: bold;
+        }
+
+        .mini-frame-slot {
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid var(--light-bg);
+            font-family: monospace;
+        }
+
+        .mini-network, .mini-neural {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--border-radius);
+            margin: 1rem 0;
+        }
+
+        .mini-node {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .mini-edge {
+            color: var(--text-light);
+        }
+
+        .mini-neural .layer {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .mini-neural .arrows {
+            color: var(--text-light);
+        }
+    </style>
+</body>
+</html>
